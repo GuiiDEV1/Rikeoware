@@ -1,0 +1,47 @@
+[
+  {
+    "id": "comm_preset_1",
+    "title": "Pack FPS Boost & Estabilidade Extreme",
+    "category": "Performance",
+    "description": "Combo de flags ativas atualizadas para liberar o FPS (9999), desativar névoa, limitar partículas e acelerar o renderizador.",
+    "author": "Luqqz",
+    "created_at": 1753890000,
+    "upvotes": 58,
+    "flags": [
+      { "name": "DFIntTaskSchedulerTargetFps", "value": "9999", "type": "int" },
+      { "name": "FFlagClouds", "value": "False", "type": "bool" },
+      { "name": "FIntRenderConstantFogAtLowQL", "value": "1", "type": "int" },
+      { "name": "FFlagFRMLockstepIncludeParticles", "value": "False", "type": "bool" },
+      { "name": "FFlagDebugGraphicsDisableDirect3D11", "value": "False", "type": "bool" },
+      { "name": "FIntDebugTextureManagerSkipMips", "value": "1", "type": "int" }
+    ]
+  },
+  {
+    "id": "comm_preset_2",
+    "title": "Otimização de Sombras & Grama (No Grass)",
+    "category": "Graphics",
+    "description": "Remove o efeito de grama em 3D e reduz o carregamento de sombras de terreno para ganho imediato de desempenho.",
+    "author": "Suqqz",
+    "created_at": 1753890100,
+    "upvotes": 41,
+    "flags": [
+      { "name": "FIntFRMMaxGrassDistance", "value": "0", "type": "int" },
+      { "name": "FFlagGrassGPUDensityCull", "value": "True", "type": "bool" },
+      { "name": "FFlagDebugRenderTerrainShadow", "value": "False", "type": "bool" },
+      { "name": "DFIntTextureQualityOverride", "value": "3", "type": "int" }
+    ]
+  },
+  {
+    "id": "comm_preset_3",
+    "title": "Fixes de Lag & Carregamento Rápido",
+    "category": "Fixes",
+    "description": "Conjunto de correções de rede e pré-carregamento para diminuir o tempo de carregamento ao entrar nos servidores.",
+    "author": "Comunidade",
+    "created_at": 1753890200,
+    "upvotes": 35,
+    "flags": [
+      { "name": "FFlagEnableQuickLoadAssets", "value": "True", "type": "bool" },
+      { "name": "FIntNetworkPredictionMaxBuffer", "value": "120", "type": "int" }
+    ]
+  }
+]

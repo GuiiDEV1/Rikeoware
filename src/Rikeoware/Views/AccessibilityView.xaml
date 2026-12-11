@@ -1,0 +1,256 @@
+<UserControl x:Class="Rikeoware.Views.AccessibilityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Rikeoware.Controls">
+    <UserControl.Resources>
+        <Style x:Key="SettingsSectionExpanderStyle" TargetType="{x:Type Expander}">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Expander}">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <DockPanel>
+                                <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top" Content="{TemplateBinding Header}" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" Padding="0">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                                <Grid Margin="14,11">
+                                                    <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                                                    <TextBlock x:Name="Arrow" Text="⌄" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" Opacity="1"/>
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True"><Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="AccessibilityContentRoot" Margin="0,0,0,16">
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Recursos de acessibilidade, zoom da interface, proporções e clareza visual." Style="{StaticResource PageSubtitleText}"/>
+                    <TextBlock Text="Aumente textos e a janela sem distorcer o layout de botões ou controles." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10,6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE776;" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,7,0" FontSize="13"/>
+                        <TextBlock Text="ACESSIBILIDADE" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Expander x:Name="ZoomSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="True">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#252640" CornerRadius="8"><TextBlock Text="&#xE71E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="{DynamicResource AccentBrush}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="ZOOM E ESCALA DA INTERFACE" Style="{StaticResource SectionTitleText}"/>
+                            <TextBlock Text="Amplie a interface e os textos mantendo tudo alinhado e legível." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="UiScaleRow" Title="Escala da interface (Zoom)" Description="Amplia todos os elementos do aplicativo de forma proporcional, mantendo botões, caixas e textos perfeitamente alinhados.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="180" SelectionChanged="UiScaleChanged" AutomationProperties.Name="Escala da interface (Zoom)" AutomationProperties.HelpText="Altera a escala proporcional da interface inteira">
+                                <ComboBoxItem Content="80% (Compacto)" Tag="80"/>
+                                <ComboBoxItem Content="90% (Reduzido)" Tag="90"/>
+                                <ComboBoxItem Content="100% (Padrão)" Tag="100"/>
+                                <ComboBoxItem Content="110% (Ampliado)" Tag="110"/>
+                                <ComboBoxItem Content="125% (Médio)" Tag="125"/>
+                                <ComboBoxItem Content="150% (Grande)" Tag="150"/>
+                                <ComboBoxItem Content="175% (Muito grande)" Tag="175"/>
+                                <ComboBoxItem Content="200% (Máximo)" Tag="200"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow x:Name="TextScaleRow" Title="Tamanho do texto" Description="Aumenta os textos dos títulos, opções e descrições sem distorcer o layout.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="180" SelectionChanged="TextScaleChanged" AutomationProperties.Name="Tamanho do texto" AutomationProperties.HelpText="Aumenta o tamanho da fonte em todos os textos">
+                                <ComboBoxItem Content="100% (Normal)" Tag="100"/>
+                                <ComboBoxItem Content="110% (Médio)" Tag="110"/>
+                                <ComboBoxItem Content="120% (Grande)" Tag="120"/>
+                                <ComboBoxItem Content="130% (Muito grande)" Tag="130"/>
+                                <ComboBoxItem Content="140% (Máximo)" Tag="140"/>
+                                <ComboBoxItem Content="150% (Ultra)" Tag="150"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <Border Margin="0,10,0,0" Padding="14,12" Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8">
+                        <StackPanel>
+                            <TextBlock Text="Amostra visual de texto" Foreground="{DynamicResource AccentBrush}" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="PreviewSampleText" Text="O Rikeoware mantém compatibilidade e legibilidade em qualquer resolução." FontSize="{DynamicResource PageSubtitleFontSize}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,8" TextWrapping="Wrap"/>
+                            <WrapPanel Orientation="Horizontal">
+                                <Button x:Name="PreviewSampleButton" Content="Botão de exemplo" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,8,4" IsHitTestVisible="False"/>
+                                <Border Background="{DynamicResource NavigationSelectedBrush}" CornerRadius="6" Padding="8,5" VerticalAlignment="Center" Margin="0,0,0,4">
+                                    <TextBlock Text="Exibição estável sem clipping" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource SectionTitleFontSize}"/>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="WindowSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="True">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#202C3A" CornerRadius="8"><TextBlock Text="&#xE740;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#78B7F4" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="DIMENSÕES DA JANELA" Style="{StaticResource SectionTitleText}"/>
+                            <TextBlock Text="Ajuste a janela para resoluções maiores ou telas de alta densidade." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="AutoResizeRow" Title="Ajustar janela ao zoom da interface" Description="Redimensiona a janela automaticamente ao aumentar ou diminuir o zoom, respeitando o limite do seu monitor.">
+                        <controls:SettingRow.ControlContent>
+                            <CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="OptionChanged" Unchecked="OptionChanged" AutomationProperties.Name="Ajustar janela ao zoom da interface"/>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow x:Name="WindowPresetRow" Title="Predefinição de tamanho da janela" Description="Altera as dimensões da janela para tamanhos ideais em monitores Full HD, Quad HD ou 4K.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="210" SelectionChanged="WindowPresetChanged" AutomationProperties.Name="Predefinição de tamanho da janela">
+                                <ComboBoxItem Content="Padrão (1200 x 760)" Tag="Default"/>
+                                <ComboBoxItem Content="Confortável (1360 x 840)" Tag="Medium"/>
+                                <ComboBoxItem Content="Grande (1500 x 920)" Tag="Large"/>
+                                <ComboBoxItem Content="Ampla (1680 x 1000)" Tag="Wide"/>
+                                <ComboBoxItem Content="Muito Grande (1920 x 1080)" Tag="Full"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow Title="Ações rápidas de janela" Description="Aplique a predefinição escolhida, centralize a janela ou restaure as dimensões iniciais.">
+                        <controls:SettingRow.ControlContent>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Aplicar predefinição" Click="ApplyWindowPreset_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="11,6" Margin="0,0,8,4" AutomationProperties.Name="Aplicar predefinição de janela"/>
+                                <Button Content="Centralizar janela" Click="CenterWindow_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="11,6" Margin="0,0,8,4" AutomationProperties.Name="Centralizar janela"/>
+                                <Button Content="Restaurar dimensões padrão" Click="ResetWindowDimensions_Click" Style="{StaticResource QuietButtonStyle}" Padding="10,6" Margin="0,0,0,4" AutomationProperties.Name="Restaurar dimensões padrão"/>
+                            </WrapPanel>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="VisionSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#26223A" CornerRadius="8"><TextBlock Text="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="{DynamicResource AccentBrush}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="VISÃO E CONTRASTE" Style="{StaticResource SectionTitleText}"/>
+                            <TextBlock Text="Melhorias de clareza visual, modo alto contraste e filtros de daltonismo." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="HighContrastRow" Title="Modo Alto Contraste" Description="Aplica fundo escuro puro, bordas sólidas de alta visibilidade e cores de alto contraste (> 10:1) para facilitar a leitura.">
+                        <controls:SettingRow.ControlContent>
+                            <CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="HighContrastChanged" Unchecked="HighContrastChanged" AutomationProperties.Name="Modo Alto Contraste"/>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow x:Name="ColorFilterRow" Title="Filtro de cores (Daltonismo)" Description="Adapta as cores de destaque e indicadores de status para diferentes tipos de percepção visual.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="260" SelectionChanged="ColorFilterChanged" AutomationProperties.Name="Filtro de cores (Daltonismo)">
+                                <ComboBoxItem Content="Desativado" Tag="None"/>
+                                <ComboBoxItem Content="Protanopia (dificuldade com vermelho)" Tag="Protanopia"/>
+                                <ComboBoxItem Content="Deuteranopia (dificuldade com verde)" Tag="Deuteranopia"/>
+                                <ComboBoxItem Content="Tritanopia (dificuldade com azul/amarelo)" Tag="Tritanopia"/>
+                                <ComboBoxItem Content="Escala de cinza (monocromático)" Tag="Grayscale"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow x:Name="FocusIndicatorRow" Title="Indicador de foco aprimorado" Description="Destaca controles focados pelo teclado (tecla Tab) com borda visível e nítida.">
+                        <controls:SettingRow.ControlContent>
+                            <CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="OptionChanged" Unchecked="OptionChanged" AutomationProperties.Name="Indicador de foco aprimorado"/>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="MotionSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#21302D" CornerRadius="8"><TextBlock Text="&#xE7F4;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#62D6AA" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="MOVIMENTO E ANIMAÇÕES" Style="{StaticResource SectionTitleText}"/>
+                            <TextBlock Text="Controle de transições e animações da interface." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="ReduceMotionRow" Title="Reduzir movimento e transições" Description="Desativa animações de abertura de abas, transições de páginas e efeitos visuais contínuos.">
+                        <controls:SettingRow.ControlContent>
+                            <CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="ReduceMotionChanged" Unchecked="ReduceMotionChanged" AutomationProperties.Name="Reduzir movimento e transições"/>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow x:Name="AnimationStyleRow" Title="Estilo de animações" Description="Permite escolher transições instantâneas ou suaves conforme sua sensibilidade a movimento.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="180" SelectionChanged="AnimationStyleChanged" AutomationProperties.Name="Estilo de animações">
+                                <ComboBoxItem Content="Desligadas" Tag="Off"/>
+                                <ComboBoxItem Content="Suaves" Tag="Smooth"/>
+                                <ComboBoxItem Content="Expressivas" Tag="Expressive"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="AssistanceSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#252A3B" CornerRadius="8"><TextBlock Text="&#xE8BD;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#A99BFF" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="LEITURA E ASSISTÊNCIA" Style="{StaticResource SectionTitleText}"/>
+                            <TextBlock Text="Recursos de leitura e suporte a ferramentas de assistência." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="AccessibleTooltipsRow" Title="Dicas de ferramentas detalhadas" Description="Exibe explicações completas ao posicionar o mouse ou o foco sobre botões e seleções.">
+                        <controls:SettingRow.ControlContent>
+                            <CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="OptionChanged" Unchecked="OptionChanged" AutomationProperties.Name="Dicas de ferramentas detalhadas"/>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <controls:SettingRow x:Name="ScreenReaderRow" Title="Anunciar alterações para leitor de tela" Description="Habilita suporte a notificações de acessibilidade para narradores e leitores de tela compatíveis.">
+                        <controls:SettingRow.ControlContent>
+                            <CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="OptionChanged" Unchecked="OptionChanged" AutomationProperties.Name="Anunciar alterações para leitor de tela"/>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <WrapPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="Salvar preferências de acessibilidade" Click="SaveAccessibility_Click" Padding="16,8" Margin="0,0,10,6" AutomationProperties.Name="Salvar preferências de acessibilidade"/>
+                <Button Content="Restaurar padrões de acessibilidade" Click="ResetAccessibility_Click" Style="{StaticResource QuietButtonStyle}" Padding="12,8" Margin="0,0,0,6" AutomationProperties.Name="Restaurar padrões de acessibilidade"/>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

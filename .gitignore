@@ -1,0 +1,17 @@
+﻿bin/
+obj/
+TestResults/
+release/
+dist/
+dist-installer/
+.vs/
+*.user
+*.suo
+*.pdb
+*.dmp
+*.log
+.env
+.env.*
+*.key
+*.pfx
+__pycache__/

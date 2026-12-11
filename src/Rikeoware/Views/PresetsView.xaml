@@ -1,0 +1,52 @@
+<UserControl x:Class="Rikeoware.Views.PresetsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="PresetsLayout" SizeChanged="PresetsLayout_SizeChanged">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="310"/></Grid.ColumnDefinitions>
+        <Border x:Name="PresetListPanel" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="12" Margin="0,0,12,0">
+            <DockPanel>
+                <Button DockPanel.Dock="Bottom" Content="Aplicar preset selecionado" Click="Apply_Click" Margin="0,10,0,0"/>
+                <ListBox x:Name="PresetList" SelectionChanged="PresetList_SelectionChanged" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,2" CornerRadius="6">
+                                <StackPanel>
+                                    <DockPanel LastChildFill="False"><Button DockPanel.Dock="Right" Tag="{Binding}" Content="★" Click="Favorite_Click" Padding="4,0" MinHeight="24" Width="28"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource QuietButtonStyle}"><Setter Property="Opacity" Value="0.28"/><Style.Triggers><DataTrigger Binding="{Binding IsFavorite}" Value="True"><Setter Property="Opacity" Value="1"/></DataTrigger></Style.Triggers></Style></Button.Style></Button><TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/><TextBlock DockPanel.Dock="Right" Text="PESSOAL" Foreground="{DynamicResource AccentBrush}" FontSize="9" FontWeight="SemiBold" VerticalAlignment="Center"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsCustom}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></DockPanel>
+                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+        <Border x:Name="PresetDetailsPanel" Grid.Column="1" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="14">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="DETALHES" Style="{StaticResource SectionTitleText}"/>
+                    <TextBlock x:Name="DetailsTitle" Text="Selecione um preset" FontSize="17" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="DetailsText" Text="Os FastFlags do preset podem ser ajustados depois na aba FastFlags." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="FlagTotal" Margin="0,14,0,0" Foreground="{DynamicResource AccentBrush}"/>
+                    <Button x:Name="EditPresetButton" Content="Editar preset selecionado" Click="EditPreset_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,12,0,0" IsEnabled="False"/>
+                    <Button x:Name="SharePresetButton" Content="Compartilhar preset" Click="SharePreset_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,8,0,0" IsEnabled="False"/>
+                    <Button Content="Perfis por jogo" Click="GameProfiles_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,8,0,0"/>
+                    <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,18,0,16"/>
+                    <TextBlock Text="CRIAR PRESET" Style="{StaticResource SectionTitleText}"/>
+                    <TextBlock Text="Salve as FastFlags ativas como um perfil reutilizável." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                    <TextBlock Text="Nome" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="PresetNameInput" Height="36" ToolTip="Nome do preset"/>
+                    <TextBlock Text="Descrição (opcional)" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,12,0,5"/>
+                    <TextBox x:Name="PresetDescriptionInput" Height="62" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" ToolTip="Descreva o objetivo deste preset"/>
+                    <TextBlock Text="Visibilidade" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,12,0,5"/>
+                    <ComboBox x:Name="VisibilityBox" Height="34" SelectedIndex="0" SelectionChanged="Visibility_Changed" ToolTip="Escolha se o preset fica somente neste PC ou pode gerar um link público">
+                        <ComboBoxItem Content="Privado · somente este PC" Tag="private"/>
+                        <ComboBoxItem Content="Público · gerar link" Tag="public"/>
+                    </ComboBox>
+                    <TextBlock Text="Privado nunca sai deste PC. Presets públicos são enviados ao compartilhar (limite de 1 a cada 10 min)." FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    <Button Content="Salvar preset das flags atuais" Click="SaveCustom_Click" Margin="0,14,0,0"/>
+                    <Button x:Name="DeleteCustomButton" Content="Excluir preset pessoal" Click="DeleteCustom_Click" Style="{StaticResource DangerButtonStyle}" Margin="0,8,0,0" IsEnabled="False"/>
+                    <TextBlock Text="Apenas as flags marcadas como ativas serão incluídas." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,11 @@
+<UserControl x:Class="Rikeoware.Controls.SettingRow" x:Name="Root" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="LayoutRoot" Margin="{DynamicResource SettingRowMargin}">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel x:Name="DescriptionPanel" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Title, ElementName=Root}" Style="{DynamicResource SettingTitleText}"/>
+            <TextBlock Text="{Binding Description, ElementName=Root}" FontSize="{DynamicResource DefaultFontSize}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,24,0"/>
+        </StackPanel>
+        <ContentPresenter x:Name="ControlPresenter" Grid.Column="1" Content="{Binding ControlContent, ElementName=Root}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{12EF01ED-3997-4134-918F-19E21C225A79}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rikeoware", "src\Rikeoware\Rikeoware.csproj", "{80EAA90C-8786-4D0D-A5F5-7D5B5416163C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rikeoware.Ai.Contracts", "src\Rikeoware.Ai.Contracts\Rikeoware.Ai.Contracts.csproj", "{A6E2639B-7B75-428C-A81A-FFFC2561D8BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rikeoware.Core", "src\Rikeoware.Core\Rikeoware.Core.csproj", "{A1D57AC4-12AF-43B9-A1B2-B9187B684F32}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rikeoware.Platform.Linux", "src\Rikeoware.Platform.Linux\Rikeoware.Platform.Linux.csproj", "{1ADC1704-8EC2-49EB-A787-EACA02658EBC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{C602FF70-B7B0-4D6F-923B-D4DAD966FD8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rikeoware.Tests", "tests\Rikeoware.Tests\Rikeoware.Tests.csproj", "{FA5C005F-C5D4-4667-9143-DD91F9A2611D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{80EAA90C-8786-4D0D-A5F5-7D5B5416163C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{80EAA90C-8786-4D0D-A5F5-7D5B5416163C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{80EAA90C-8786-4D0D-A5F5-7D5B5416163C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{80EAA90C-8786-4D0D-A5F5-7D5B5416163C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6E2639B-7B75-428C-A81A-FFFC2561D8BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6E2639B-7B75-428C-A81A-FFFC2561D8BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6E2639B-7B75-428C-A81A-FFFC2561D8BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6E2639B-7B75-428C-A81A-FFFC2561D8BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1D57AC4-12AF-43B9-A1B2-B9187B684F32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1D57AC4-12AF-43B9-A1B2-B9187B684F32}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1D57AC4-12AF-43B9-A1B2-B9187B684F32}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1D57AC4-12AF-43B9-A1B2-B9187B684F32}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1ADC1704-8EC2-49EB-A787-EACA02658EBC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1ADC1704-8EC2-49EB-A787-EACA02658EBC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1ADC1704-8EC2-49EB-A787-EACA02658EBC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1ADC1704-8EC2-49EB-A787-EACA02658EBC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA5C005F-C5D4-4667-9143-DD91F9A2611D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA5C005F-C5D4-4667-9143-DD91F9A2611D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA5C005F-C5D4-4667-9143-DD91F9A2611D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA5C005F-C5D4-4667-9143-DD91F9A2611D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{80EAA90C-8786-4D0D-A5F5-7D5B5416163C} = {12EF01ED-3997-4134-918F-19E21C225A79}
+		{A6E2639B-7B75-428C-A81A-FFFC2561D8BF} = {12EF01ED-3997-4134-918F-19E21C225A79}
+		{A1D57AC4-12AF-43B9-A1B2-B9187B684F32} = {12EF01ED-3997-4134-918F-19E21C225A79}
+		{1ADC1704-8EC2-49EB-A787-EACA02658EBC} = {12EF01ED-3997-4134-918F-19E21C225A79}
+		{FA5C005F-C5D4-4667-9143-DD91F9A2611D} = {C602FF70-B7B0-4D6F-923B-D4DAD966FD8A}
+	EndGlobalSection
+EndGlobal

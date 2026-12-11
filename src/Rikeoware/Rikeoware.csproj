@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <InformationalVersion>1.1.0</InformationalVersion>
+    <ApplicationIcon>../../assets/rikeoware.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <AssemblyTitle>Rikeoware</AssemblyTitle>
+    <Company>Rikeoware</Company>
+    <Product>Rikeoware</Product>
+    <Description>Rikeoware — Gerenciador de desempenho, FastFlags e sessões para Roblox.</Description>
+    <Copyright>Copyright © 2026 Rikeoware</Copyright>
+    <Authors>Rikeoware</Authors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Rikeoware.Ai.Contracts/Rikeoware.Ai.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../data/community_flags.json" Link="data/community_flags.json" />
+    <EmbeddedResource Include="../data/FFlags_baseline.hpp" Link="data/FFlags_baseline.hpp" />
+    <EmbeddedResource Include="Resources/Assets/**/*.*" />
+    <Resource Include="../../assets/rikeoware-rpc.png" Link="Assets/rikeoware-rpc.png" />
+    <Resource Include="../../assets/rikeoware-logo.png" Link="Assets/rikeoware-logo.png" />
+    <Content Include="WebUi/**/*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Rikeoware.Tests" />
+  </ItemGroup>
+
+  <!-- The WindowsDesktop runtime pack ships WinForms, design-time tools and
+       debugger/DAC binaries even when the app never references them. All of
+       the assemblies below were verified removable at runtime. -->
+  <Target Name="TrimUnusedRuntimeAssemblies" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Filename)' == 'System.Windows.Forms'
+                                        or '%(Filename)' == 'System.Windows.Forms.Primitives'
+                                        or '%(Filename)' == 'System.Windows.Forms.Design'
+                                        or '%(Filename)' == 'System.Windows.Forms.Design.Editors'
+                                        or '%(Filename)' == 'Microsoft.Web.WebView2.WinForms'
+                                        or '%(Filename)' == 'Microsoft.DiaSymReader.Native.amd64'
+                                        or '%(Filename)' == 'mscordbi'
+                                        or $([System.String]::Copy('%(Filename)').StartsWith('mscordaccore'))
+                                        or '%(Extension)' == '.xml'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

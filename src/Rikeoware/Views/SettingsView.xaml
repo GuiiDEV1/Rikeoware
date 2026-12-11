@@ -1,0 +1,233 @@
+<UserControl x:Class="Rikeoware.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Rikeoware.Controls"
+             SizeChanged="SettingsView_SizeChanged">
+    <UserControl.Resources>
+        <Style x:Key="SettingsSectionExpanderStyle" TargetType="{x:Type Expander}">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Expander}">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <DockPanel>
+                                <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top" Content="{TemplateBinding Header}" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Stretch" Padding="0" AutomationProperties.Name="Seção de configurações">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border x:Name="HeaderChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                                                <Grid Margin="14,11">
+                                                    <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                                                    <TextBlock x:Name="Arrow" Text="⌄" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                        <TextBlock.RenderTransform><RotateTransform x:Name="ArrowRotate" Angle="0"/></TextBlock.RenderTransform>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource ControlHoverBrush}"/></Trigger>
+                                                <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="{DynamicResource ControlPressedBrush}"/></Trigger>
+                                                <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="HeaderChrome" Property="BorderBrush" Value="{DynamicResource FocusVisualBrush}"/><Setter TargetName="HeaderChrome" Property="BorderThickness" Value="{DynamicResource FocusVisualThickness}"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" Opacity="1"/>
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True"><Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="SettingsContentRoot">
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Preferências da aplicação e do mecanismo de FastFlags." Style="{StaticResource PageSubtitleText}"/>
+                    <TextBlock Text="Personalize a experiência sem perder o controle das configurações importantes." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10,6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/><TextBlock Text="CONFIGURAÇÕES LOCAIS" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" FontWeight="SemiBold"/></StackPanel>
+                </Border>
+            </Grid>
+
+            <Expander x:Name="PersonalizationSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#252640" CornerRadius="8"><TextBlock Text="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="{DynamicResource AccentBrush}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="PERSONALIZAÇÃO" Style="{StaticResource SectionTitleText}"/><TextBlock Text="A aparência do Rikeoware, idioma e página inicial." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="LanguageRow" Title="Idioma da interface" Description="Troque entre português, inglês e espanhol sem reiniciar o aplicativo."><controls:SettingRow.ControlContent><ComboBox Width="190" SelectionChanged="VisualChanged"><ComboBoxItem Content="Português (Brasil)" Tag="pt-BR"/><ComboBoxItem Content="Inglês (Estados Unidos)" Tag="en-US"/><ComboBoxItem Content="Espanhol (Espanha)" Tag="es-ES"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="ThemeRow" Title="Tema da aplicação" Description="Escolha o modo escuro, claro ou acompanhe o Windows."><controls:SettingRow.ControlContent><ComboBox Width="130" SelectionChanged="VisualChanged"><ComboBoxItem Content="Sistema" Tag="System"/><ComboBoxItem Content="Escuro" Tag="Dark"/><ComboBoxItem Content="Claro" Tag="Light"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="AccentRow" Title="Cor de destaque" Description="Personaliza botões, seleção e indicadores sem alterar a lógica."><controls:SettingRow.ControlContent><ComboBox Width="130" SelectionChanged="VisualChanged"><ComboBoxItem Content="Indigo" Tag="Indigo"/><ComboBoxItem Content="Azul" Tag="Blue"/><ComboBoxItem Content="Roxo" Tag="Purple"/><ComboBoxItem Content="Verde" Tag="Green"/><ComboBoxItem Content="Rose" Tag="Rose"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="CustomColorsRow" Title="Cores personalizadas" Description="Use hexadecimal (#RRGGBB). No tema escuro, prefira textos claros para manter o contraste."><controls:SettingRow.ControlContent><StackPanel Width="270"><DockPanel Margin="0,0,0,5"><TextBlock Text="Destaque" Width="68" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBox Tag="custom_accent" Width="92" Height="30" Padding="8,5"/><Border Tag="custom_accent_swatch" Width="18" Height="18" CornerRadius="9" Margin="8,0,0,0" VerticalAlignment="Center"/></DockPanel><DockPanel Margin="0,0,0,5"><TextBlock Text="Texto" Width="68" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBox Tag="custom_text_primary" Width="92" Height="30" Padding="8,5"/><Border Tag="custom_text_primary_swatch" Width="18" Height="18" CornerRadius="9" Margin="8,0,0,0" VerticalAlignment="Center"/></DockPanel><DockPanel Margin="0,0,0,7"><TextBlock Text="Texto suave" Width="68" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBox Tag="custom_text_secondary" Width="92" Height="30" Padding="8,5"/><Border Tag="custom_text_secondary_swatch" Width="18" Height="18" CornerRadius="9" Margin="8,0,0,0" VerticalAlignment="Center"/></DockPanel><StackPanel Orientation="Horizontal"><Button Content="Abrir painel de cores" Click="OpenColorPanel_Click" Padding="10,6"/><Button Content="Padrões" Click="ResetCustomColors_Click" Style="{StaticResource QuietButtonStyle}" Padding="9,6" Margin="5,0,0,0"/></StackPanel></StackPanel></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="DensityRow" Title="Densidade da interface" Description="Escolha uma leitura confortável ou um workspace mais compacto."><controls:SettingRow.ControlContent><ComboBox Width="130" SelectionChanged="VisualChanged"><ComboBoxItem Content="Confortável" Tag="Comfortable"/><ComboBoxItem Content="Compacta" Tag="Compact"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="NavigationModeRow" Title="Modo de navegação" Description="Alterne entre a sidebar clássica e a dock flutuante estilo macOS."><controls:SettingRow.ControlContent><ComboBox Width="190" SelectionChanged="NavigationModeChanged"><ComboBoxItem Content="Navegação lateral" Tag="Sidebar"/><ComboBoxItem Content="Dock flutuante (macOS)" Tag="Top"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="RememberWindowRow" Title="Lembrar posição e tamanho da janela" Description="Reabre o Rikeoware no mesmo monitor e layout da última sessão."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="StartPageRow" Title="Página inicial" Description="Defina qual área será aberta ao iniciar o Rikeoware."><controls:SettingRow.ControlContent><ComboBox Width="130" SelectionChanged="VisualChanged"><ComboBoxItem Content="Dashboard" Tag="dashboard"/><ComboBoxItem Content="FastFlags" Tag="fastflags"/><ComboBoxItem Content="Presets" Tag="presets"/><ComboBoxItem Content="Servidores" Tag="servers"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="BackgroundRow" Title="Plano de fundo" Description="Use uma aurora, imagem estática ou wallpaper animado local com opacidade controlada."><controls:SettingRow.ControlContent><StackPanel Orientation="Horizontal"><ComboBox Width="145" SelectionChanged="BackgroundChanged"><ComboBoxItem Content="Nenhum" Tag="None"/><ComboBoxItem Content="Aurora sutil" Tag="Aurora"/><ComboBoxItem Content="Imagem personalizada" Tag="Image"/><ComboBoxItem Content="Wallpaper animado" Tag="Animated"/></ComboBox><Button Tag="choose_background" Content="Escolher arquivo" Click="ChooseBackground_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="8,0,0,0" IsEnabled="False"/><Button Tag="clear_background" Content="Remover" Click="ClearBackground_Click" Style="{StaticResource QuietButtonStyle}" Padding="8,6" Margin="4,0,0,0" IsEnabled="False"/><Slider Tag="background_opacity" Width="76" Minimum="0.03" Maximum="0.65" Value="0.14" ValueChanged="BackgroundOpacityChanged" Margin="10,0,0,0" VerticalAlignment="Center" ToolTip="Opacidade do plano de fundo"/><TextBlock Tag="background_opacity_text" Text="14%" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="5,0,0,0"/></StackPanel></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="TaskbarIconRow" Title="Ícone do Roblox na taskbar" Description="Altere o ícone da janela do Roblox para o padrão, o jogo atual ou uma imagem personalizada."><controls:SettingRow.ControlContent><StackPanel Width="320"><ComboBox Width="185" SelectionChanged="TaskbarIconModeChanged"><ComboBoxItem Content="Roblox" Tag="Roblox"/><ComboBoxItem Content="Jogo atual" Tag="Game"/><ComboBoxItem Content="Personalizado" Tag="Custom"/></ComboBox><StackPanel Orientation="Horizontal" Margin="0,7,0,0"><TextBox Width="220" Height="30" Padding="8,5" IsReadOnly="True" ToolTip="Arquivo de ícone selecionado"/><Button Content="Escolher" Click="BrowseTaskbarIcon_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="9,6" Margin="7,0,0,0"/><Button Content="Limpar" Click="ClearTaskbarIcon_Click" Style="{StaticResource QuietButtonStyle}" Padding="8,6" Margin="4,0,0,0"/></StackPanel><TextBlock Text="O ícone é aplicado à janela do Roblox enquanto ele estiver aberto; o Rikeoware mantém o próprio ícone." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" Margin="0,6,0,0"/></StackPanel></controls:SettingRow.ControlContent></controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="ExperienceSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#202C3A" CornerRadius="8"><TextBlock Text="&#xE7F4;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#78B7F4" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="EXPERIÊNCIA" Style="{StaticResource SectionTitleText}"/><TextBlock Text="Comportamento do aplicativo, inicialização e sessões." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <controls:SettingRow x:Name="AutoApplyRow" Title="Aplicar ao iniciar" Description="Grava FastFlags ativos quando o Rikeoware abre."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="GameProfilesRow" Title="Aplicar perfil por jogo automaticamente" Description="Ao reconhecer uma experiência, carrega o perfil salvo uma vez por sessão."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="TrayRow" Title="Minimizar para a bandeja" Description="Mantém serviços de plano de fundo ativos quando a janela é fechada."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="StartupRow" Title="Iniciar com o Windows" Description="Cria uma entrada somente para o usuário atual no Windows."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="StartupChanged" Unchecked="StartupChanged"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="ToastsRow" Title="Mostrar feedbacks visuais" Description="Exibe confirmações animadas após salvar, aplicar ou importar."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="FocusModeRow" Title="Modo concentração durante o Roblox" Description="Pausa toasts e avisos de atualização enquanto você estiver jogando."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="StreamingModeRow" Title="Modo streaming" Description="Mascara IDs, IPs e logs visíveis, reduz animações e limita tarefas em segundo plano."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="RobloxSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#252A3B" CornerRadius="8"><TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#A99BFF" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="DESEMPENHO E FASTFLAGS" Style="{StaticResource SectionTitleText}"/><TextBlock Text="Ajustes de resposta, fluidez e aplicação automática das suas configurações no Roblox." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <TextBlock Text="COMO AS CONFIGURAÇÕES FICAM NO JOGO" Style="{StaticResource SectionTitleText}" Margin="0,2,0,4"/>
+                    <controls:SettingRow x:Name="PersistenceModeRow" Title="Modo de aplicação e proteção" Description="Escolha como o Rikeoware garante que o Roblox não reverta suas flags durante a partida.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="370" SelectionChanged="PersistenceModeChanged">
+                                <ComboBoxItem Content="Proteção Máxima (Automático e Recomendado)" Tag="HeapImmunity"/>
+                                <ComboBoxItem Content="Vigilante Silencioso (Checagem periódica)" Tag="Watchdog"/>
+                                <ComboBoxItem Content="Modo Combinado (Proteção Máxima + Vigilante)" Tag="Hybrid"/>
+                                <ComboBoxItem Content="Somente no Arquivo (Modo Básico / Sem Injeção)" Tag="JsonOnly"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+                    <controls:SettingRow x:Name="WatchdogIntervalRow" Title="Frequência do vigilante" Description="Tempo de espera entre checagens silenciosas do vigilante na memória.">
+                        <controls:SettingRow.ControlContent>
+                            <ComboBox Width="160" SelectionChanged="WatchdogIntervalChanged">
+                                <ComboBoxItem Content="1 segundo" Tag="1"/>
+                                <ComboBoxItem Content="2 segundos" Tag="2"/>
+                                <ComboBoxItem Content="5 segundos" Tag="5"/>
+                                <ComboBoxItem Content="10 segundos" Tag="10"/>
+                                <ComboBoxItem Content="15 segundos" Tag="15"/>
+                                <ComboBoxItem Content="30 segundos" Tag="30"/>
+                                <ComboBoxItem Content="60 segundos" Tag="60"/>
+                            </ComboBox>
+                        </controls:SettingRow.ControlContent>
+                    </controls:SettingRow>
+
+                    <Border Height="1" Background="{DynamicResource BorderBrush}" Opacity="0.55" Margin="0,8,0,4"/>
+                    <TextBlock Text="FLUIDEZ E RESPOSTA RÁPIDA" Style="{StaticResource SectionTitleText}" Margin="0,4,0,4"/>
+                    <controls:SettingRow x:Name="TimerResolutionRow" Title="Resposta rápida do mouse e teclado" Description="Reduz o atraso dos comandos para 0.5ms (1000/2000 Hz), deixando os controles mais rápidos e a mira mais estável."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="HighPriorityRow" Title="Prioridade máxima de processamento" Description="Faz o Windows focar a força do computador no Roblox, evitando quedas de FPS causadas por outros aplicativos abertos."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="CpuAffinityRow" Title="Foco nos núcleos de alto desempenho (P-Cores)" Description="Em processadores modernos (Intel 12ª-14ª ger / Core Ultra), direciona o jogo para os núcleos mais rápidos da CPU."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="BackgroundThrottlingRow" Title="Economia de recursos em segundo plano" Description="Reduz a carga de GPU e temperatura quando o Roblox é minimizado ou você foca em outra janela (Discord, navegador, etc.)."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="BackgroundTargetFpsRow" Title="Limite de FPS em segundo plano" Description="Taxa máxima de quadros aplicada ao Roblox enquanto estiver em segundo plano."><controls:SettingRow.ControlContent><ComboBox Width="130" SelectionChanged="Changed"><ComboBoxItem Content="15 FPS" Tag="15"/><ComboBoxItem Content="30 FPS" Tag="30" IsSelected="True"/><ComboBoxItem Content="60 FPS" Tag="60"/></ComboBox></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="BackgroundRamCleanupRow" Title="Limpeza de memória RAM em segundo plano" Description="Libera automaticamente a memória RAM ociosa do Roblox sempre que o jogo perde o foco."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+
+                    <Border Height="1" Background="{DynamicResource BorderBrush}" Opacity="0.55" Margin="0,8,0,4"/>
+                    <TextBlock Text="ESTABILIDADE E CONVENIÊNCIA" Style="{StaticResource SectionTitleText}" Margin="0,4,0,4"/>
+                    <controls:SettingRow x:Name="TelemetryRow" Title="Bloquear telemetria e rastreamento" Description="Desativa o envio de dados e relatórios de uso desnecessários para os servidores do Roblox."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow x:Name="BackupRow" Title="Fazer backup automático das configurações" Description="Guarda uma cópia de segurança antes de aplicar para você poder restaurar o original quando quiser."><controls:SettingRow.ControlContent><CheckBox Style="{StaticResource ToggleSwitchStyle}" Checked="Changed" Unchecked="Changed"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="DiscordSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#252640" CornerRadius="8"><TextBlock Text="&#xE8BD;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#8A88FF" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="DISCORD RICH PRESENCE" Style="{StaticResource SectionTitleText}"/><TextBlock Text="Monte a aparência da atividade sem precisar conhecer a configuração do Discord." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <Grid Visibility="Collapsed" Margin="0,0,0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="28" Height="28" Background="#252640" CornerRadius="8"><TextBlock Text="&#xE8BD;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#8A88FF" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="DISCORD RICH PRESENCE" Style="{StaticResource SectionTitleText}"/><TextBlock Text="Monte a aparência da atividade sem precisar conhecer a configuração do Discord." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel></Grid>
+                    <Border Margin="38,0,0,0" Padding="10,8" Background="#182334" BorderBrush="#30405B" BorderThickness="1" CornerRadius="8"><StackPanel><TextBlock Text="COMECE PELO BÁSICO" Foreground="{DynamicResource AccentBrush}" FontSize="10" FontWeight="SemiBold"/><TextBlock Text="Escolha o tipo de atividade e personalize as duas linhas principais. As opções de imagem mostram campos extras somente quando são necessárias." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel></Border>
+                    <TextBlock Text="Atividade e aparência" Style="{StaticResource SectionTitleText}" Margin="38,13,0,0"/>
+                    <Grid Margin="38,10,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <TextBlock Text="O que o Discord deve mostrar" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <ComboBox x:Name="RpcActivityTypeCombo" Height="32" Margin="0,4,0,9" SelectionChanged="RpcSelectionChanged">
+                                <ComboBoxItem Content="Jogando" Tag="Playing"/><ComboBoxItem Content="Transmitindo" Tag="Streaming"/><ComboBoxItem Content="Ouvindo" Tag="Listening"/><ComboBoxItem Content="Assistindo" Tag="Watching"/><ComboBoxItem Content="Competindo" Tag="Competing"/>
+                            </ComboBox>
+                            <TextBlock Text="Atualizar a cada" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <ComboBox x:Name="RpcUpdateIntervalCombo" Height="32" Margin="0,4,0,9" SelectionChanged="RpcSelectionChanged">
+                                <ComboBoxItem Content="2 segundos" Tag="2"/><ComboBoxItem Content="4 segundos" Tag="4"/><ComboBoxItem Content="6 segundos" Tag="6"/><ComboBoxItem Content="10 segundos" Tag="10"/><ComboBoxItem Content="15 segundos" Tag="15"/><ComboBoxItem Content="30 segundos" Tag="30"/><ComboBoxItem Content="60 segundos" Tag="60"/>
+                            </ComboBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <CheckBox x:Name="RpcShowAccountToggle" Content="Dados da conta" Checked="RpcOptionChanged" Unchecked="RpcOptionChanged" Margin="0,0,12,0"/>
+                                <CheckBox x:Name="RpcShowServerToggle" Content="Dados do servidor" Checked="RpcOptionChanged" Unchecked="RpcOptionChanged"/>
+                            </StackPanel>
+                            <CheckBox x:Name="RpcShowTimestampsToggle" Content="Mostrar tempo da sessão" Checked="RpcOptionChanged" Unchecked="RpcOptionChanged" Margin="0,8,0,0"/>
+                            <CheckBox x:Name="RpcShowWhenRobloxClosedToggle" Content="Exibir presença com Roblox fechado" Checked="RpcOptionChanged" Unchecked="RpcOptionChanged" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,0,0">
+                            <TextBlock Text="Imagem principal" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <ComboBox x:Name="RpcLargeImageModeCombo" Height="32" Margin="0,4,0,5" SelectionChanged="RpcSelectionChanged">
+                                <ComboBoxItem Content="Logo do jogo atual" Tag="Game"/><ComboBoxItem Content="Logo do Rikeoware" Tag="Rikeoware"/><ComboBoxItem Content="Asset do Developer Portal" Tag="Asset"/><ComboBoxItem Content="URL personalizada" Tag="Url"/>
+                            </ComboBox>
+                            <TextBlock x:Name="RpcLargeImageHelp" Text="A logo do jogo atual será usada automaticamente." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,7"/>
+                            <StackPanel x:Name="RpcLargeImageValuePanel" Visibility="Collapsed" Margin="0,0,0,7"><TextBlock Text="Asset key ou URL personalizada" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/><TextBox x:Name="RpcLargeImageValueBox" Height="32" Margin="0,3,0,0" MaxLength="512" TextChanged="RpcTextChanged" ToolTip="Preencha somente para Asset ou URL personalizada"/></StackPanel>
+                            <TextBlock Text="Texto ao passar o mouse" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <TextBox x:Name="RpcLargeTextBox" Height="32" Margin="0,4,0,7" MaxLength="128" TextChanged="RpcTextChanged"/>
+                            <TextBlock Text="Ícone pequeno (canto)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <ComboBox x:Name="RpcSmallImageModeCombo" Height="32" Margin="0,4,0,5" SelectionChanged="RpcSelectionChanged">
+                                <ComboBoxItem Content="Avatar da conta Roblox" Tag="AccountAvatar"/><ComboBoxItem Content="Asset do Developer Portal" Tag="Asset"/><ComboBoxItem Content="URL personalizada" Tag="Url"/><ComboBoxItem Content="Nenhuma" Tag="None"/>
+                            </ComboBox>
+                            <TextBlock x:Name="RpcSmallImageHelp" Text="Usa o avatar da conta selecionada automaticamente." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,7"/>
+                            <StackPanel x:Name="RpcSmallImageValuePanel" Visibility="Collapsed" Margin="0,0,0,7"><TextBlock Text="Asset key ou URL personalizada" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/><TextBox x:Name="RpcSmallImageValueBox" Height="32" Margin="0,3,0,0" MaxLength="512" TextChanged="RpcTextChanged" ToolTip="Preencha somente para Asset ou URL personalizada"/></StackPanel>
+                            <TextBlock Text="Texto ao passar o mouse" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <TextBox x:Name="RpcSmallTextBox" Height="32" Margin="0,4,0,0" MaxLength="128" TextChanged="RpcTextChanged"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Textos e botões" Style="{StaticResource SectionTitleText}" Margin="38,14,0,0"/>
+                    <TextBlock Text="Use os exemplos abaixo ou deixe um campo vazio para ocultar aquela informação." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" Margin="38,3,0,0"/>
+                    <Grid Margin="38,9,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="0.85*"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0"><CheckBox x:Name="RpcAdvancedToggle" Content="Personalizar textos e botões (avançado)" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/><StackPanel Margin="0,8,0,0"><StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsChecked, ElementName=RpcAdvancedToggle}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></StackPanel.Style><TextBlock Text="Linha principal" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/><TextBox x:Name="RpcDetailsBox" Height="32" Margin="0,4,0,9" MaxLength="128" TextChanged="RpcTextChanged" ToolTip="Exemplo: {game}"/><TextBlock Text="Linha de estado" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/><TextBox x:Name="RpcStateBox" Height="32" Margin="0,4,0,9" MaxLength="128" TextChanged="RpcTextChanged" ToolTip="Exemplo: Jogando agora · {placeId}"/><TextBlock Text="Botão 1 · texto" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/><TextBox x:Name="RpcButton1LabelBox" Height="32" Margin="0,4,0,4" MaxLength="32" TextChanged="RpcTextChanged"/><TextBlock Text="Botão 1 · URL (vazio = entrar no jogo)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/><TextBox x:Name="RpcButton1UrlBox" Height="32" Margin="0,4,0,9" MaxLength="512" TextChanged="RpcTextChanged"/><TextBlock Text="Botão 2 · texto" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/><TextBox x:Name="RpcButton2LabelBox" Height="32" Margin="0,4,0,4" MaxLength="32" TextChanged="RpcTextChanged"/><TextBlock Text="Botão 2 · URL" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/><TextBox x:Name="RpcButton2UrlBox" Height="32" Margin="0,4,0,0" MaxLength="512" TextChanged="RpcTextChanged"/><StackPanel Orientation="Horizontal" Margin="0,10,0,0"><Button Content="Restaurar padrões" Click="RestoreRpc_Click" Style="{StaticResource QuietButtonStyle}" Padding="10,6"/><TextBlock Text="As alterações entram no RPC após salvar." VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" Margin="10,0,0,0"/></StackPanel></StackPanel></StackPanel>
+                        <Border Grid.Column="1" Background="#FF17181C" BorderBrush="#30343E" BorderThickness="1" CornerRadius="10" Padding="15" VerticalAlignment="Top"><StackPanel><DockPanel LastChildFill="False"><TextBlock Text="PREVIEW DO DISCORD" Foreground="{DynamicResource AccentBrush}" FontSize="10" FontWeight="SemiBold"/><Button Content="Testar agora" Click="TestRpc_Click" DockPanel.Dock="Right" Style="{StaticResource QuietButtonStyle}" Padding="7,3" FontSize="10"/></DockPanel><TextBlock Text="Exemplo com dados fictícios. Salve para aplicar no seu perfil." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,5,0,0"/><DockPanel Margin="0,10,0,0"><Border Width="42" Height="42" Background="#252940" CornerRadius="9" DockPanel.Dock="Left"><TextBlock Text="N" Foreground="{DynamicResource AccentBrush}" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Margin="10,0,0,0"><TextBlock Text="Rikeoware" FontWeight="SemiBold"/><TextBlock Text="Roblox Performance Suite" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/></StackPanel></DockPanel><TextBlock x:Name="RpcPreviewDetails" Text="Fish an Anime RNG" FontSize="14" FontWeight="SemiBold" Margin="0,14,0,0" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="RpcPreviewState" Text="Rikeoware • Jogando agora" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/><TextBlock x:Name="RpcPreviewAssets" Text="Logo do jogo atual · Avatar da conta" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" Margin="0,5,0,0" TextWrapping="Wrap"/><TextBlock x:Name="RpcPreviewTimestamp" Text="00:24 em sessão" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" Margin="0,8,0,0"/><StackPanel Orientation="Horizontal" Margin="0,12,0,0"><Button x:Name="RpcPreviewButton1" Content="Entrar no jogo" IsHitTestVisible="False" Style="{StaticResource SecondaryButtonStyle}" Padding="9,6" Margin="0,0,6,0"/><Button x:Name="RpcPreviewButton2" Content="Discord Rikeoware" IsHitTestVisible="False" Style="{StaticResource SecondaryButtonStyle}" Padding="9,6"/></StackPanel></StackPanel></Border>
+                    </Grid>
+                </StackPanel>
+            </Expander>
+
+            <Expander x:Name="MaintenanceSection" Style="{StaticResource SettingsSectionExpanderStyle}" IsExpanded="False">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#21302D" CornerRadius="8"><TextBlock Text="&#xE7BA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#62D6AA" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="SUPORTE E MANUTENÇÃO" Style="{StaticResource SectionTitleText}"/><TextBlock Text="Ferramentas para entender, recuperar e compartilhar sua configuração." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel Margin="16,0,16,14">
+                    <Grid Visibility="Collapsed" Margin="0,0,0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="28" Height="28" Background="#21302D" CornerRadius="8"><TextBlock Text="&#xE7BA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#62D6AA" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="SUPORTE E MANUTENÇÃO" Style="{StaticResource SectionTitleText}"/><TextBlock Text="Ferramentas para entender, recuperar e compartilhar sua configuração." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/></StackPanel></Grid>
+                    <controls:SettingRow Title="Tutorial de boas-vindas" Description="Revise rapidamente os recursos principais do Rikeoware quando quiser."><controls:SettingRow.ControlContent><Button Content="Reproduzir tutorial" Click="Tutorial_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Diagnóstico do sistema" Description="Verifique Roblox, FastFlags, memória, backups e integrações em um clique."><controls:SettingRow.ControlContent><Button Content="Executar diagnóstico" Click="Diagnostics_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Histórico de alterações" Description="Consulte aplicações, limpezas e restaurações feitas no Rikeoware."><controls:SettingRow.ControlContent><Button Content="Ver histórico" Click="History_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Central de sessões" Description="Veja duração, jogo e servidor das últimas sessões do Roblox."><controls:SettingRow.ControlContent><Button Content="Ver sessões" Click="Sessions_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Limpeza e armazenamento" Description="Analise e remova logs, cache temporário e backups antigos com segurança."><controls:SettingRow.ControlContent><Button Content="Abrir limpeza" Click="Maintenance_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Verificar atualizações" Description="Procure novas versões e veja o changelog publicado no GitHub."><controls:SettingRow.ControlContent><Button Content="Verificar agora" Click="Updates_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Desfazer última aplicação" Description="Restaure o backup criado antes da aplicação mais recente de FastFlags."><controls:SettingRow.ControlContent><Button Content="Restaurar backup" Click="Restore_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="12,7"/></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <controls:SettingRow Title="Backup completo (.noozybackup)" Description="Exporte ou restaure todas as configurações, FastFlags ativas, perfis de jogos e contas em um único arquivo portátil."><controls:SettingRow.ControlContent><StackPanel Orientation="Horizontal"><Button Content="Restaurar .noozybackup" Click="ImportFullBackup_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="10,7" Margin="0,0,8,0"/><Button Content="Exportar .noozybackup" Click="ExportFullBackup_Click" Style="{StaticResource SecondaryButtonStyle}" Padding="10,7"/></StackPanel></controls:SettingRow.ControlContent></controls:SettingRow>
+                    <Border Height="1" Background="{DynamicResource BorderBrush}" Opacity="0.55" Margin="0,7,0,3"/><Button Content="Salvar configurações" Click="Save_Click" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="15,8"/>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

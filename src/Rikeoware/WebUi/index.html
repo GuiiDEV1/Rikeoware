@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rikeoware</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG Liquid Glass Optical Refraction Filter + Monochrome Vector Symbols -->
+  <svg width="0" height="0" style="position:fixed;pointer-events:none;opacity:0;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-refract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispMap" href="" result="dispMap" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blurred" />
+        <feDisplacementMap in="blurred" in2="dispMap" scale="32" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+        <feColorMatrix in="refracted" type="saturate" values="1.25" result="saturated" />
+      </filter>
+
+      <!-- Logo monocromática simples e geométrica (Rikeoware) -->
+      <symbol id="logo-rikeoware" viewBox="0 0 64 64">
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.34" stroke-width="2.5"/>
+        <path d="M21 46V18h14.5c5.5 0 9.5 3.4 9.5 8.5 0 4.2-2.7 7.1-6.8 8L46 46h-7.2l-6.8-10.6H27.5V46H21Zm6.5-16.2h7.6c2.4 0 3.9-1.2 3.9-3.2s-1.5-3.2-3.9-3.2h-7.6v6.4Z" fill="currentColor" stroke="none"/>
+      </symbol>
+
+      <!-- Ícones monocromáticos (preto e branco via currentColor) -->
+      <symbol id="ico-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="ico-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="ico-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="ico-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></symbol>
+      <symbol id="ico-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+      <symbol id="ico-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></symbol>
+      <symbol id="ico-box" viewBox="0 0 24 24"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11z"/><path d="m12 22V11m0 0 8-4.5M12 11 4 6.5"/></symbol>
+      <symbol id="ico-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+      <symbol id="ico-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/></symbol>
+      <symbol id="ico-spark" viewBox="0 0 24 24"><path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+      <symbol id="ico-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></symbol>
+      <symbol id="ico-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ico-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.3M3 12A9 9 0 0 1 18.5 5.7"/><path d="M18 2v4h-4M6 22v-4h4"/></symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="ico-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="ico-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+      <symbol id="ico-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+      <symbol id="ico-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+      <symbol id="ico-chev-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Fundo líquido monocromático animado por trás dos painéis de vidro -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="liquid-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="christmasSnowCanvas" class="christmas-snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Decorações reais de Natal (Guirlanda de Pinheiro, Luzes, Bolas e Azevinho) -->
+  <div class="christmas-decor-layer" id="christmasDecorLayer" aria-hidden="true">
+    <svg class="xmas-garland-svg" viewBox="0 0 1400 92" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="xBulbWarm" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#fff8dc"/><stop offset="55%" stop-color="#fbbf24"/><stop offset="100%" stop-color="rgba(251,191,36,0)"/>
+        </radialGradient>
+        <radialGradient id="xBulbRed" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#ffe4e6"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="rgba(239,68,68,0)"/>
+        </radialGradient>
+        <radialGradient id="xBulbGreen" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#dcfce7"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="rgba(34,197,94,0)"/>
+        </radialGradient>
+        <radialGradient id="xBaubleRed" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/>
+        </radialGradient>
+        <radialGradient id="xBaubleGold" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fef3c7"/><stop offset="45%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/>
+        </radialGradient>
+        <radialGradient id="xBaubleIce" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0369a1"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Ramos de pinheiro discretos nos cantos superiores sem cobrir textos -->
+      <g class="xmas-pine-left">
+        <path d="M0,2 C75,15 150,13 236,2" stroke="#14532d" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M8,4 L18,16 M28,6 L38,18 M50,8 L60,19 M74,9 L84,19 M100,9 L109,18 M128,8 L136,17 M156,7 L164,15 M184,5 L191,13 M16,2 L6,14 M42,4 L31,16 M68,6 L58,17 M96,6 L87,17 M124,6 L116,16" stroke="#166534" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M22,5 L34,15 M56,7 L66,16 M90,8 L99,16 M136,7 L145,14" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+        <!-- Neve nos ramos -->
+        <path d="M4,1 C42,6 92,8 148,4" stroke="rgba(248,250,252,0.75)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- Azevinho + laço -->
+        <path d="M18,11 C9,3 1,8 5,18 C12,15 15,17 18,11 Z" fill="#15803d"/>
+        <path d="M18,11 C27,3 35,9 29,19 C23,16 20,17 18,11 Z" fill="#166534"/>
+        <circle cx="17" cy="11" r="2.7" fill="#dc2626"/><circle cx="21.5" cy="13.5" r="2.5" fill="#ef4444"/><circle cx="16.5" cy="15.5" r="2.3" fill="#b91c1c"/>
+        <!-- Sincelos de gelo (icicles) -->
+        <polygon points="44,12 49,12 46.5,24" fill="rgba(224,242,254,0.65)"/>
+        <polygon points="118,10 122,10 120,21" fill="rgba(224,242,254,0.55)"/>
+        <!-- Bola vermelha pendurada na margem esquerda -->
+        <line x1="10" y1="14" x2="10" y2="34" stroke="#cbd5e1" stroke-width="1.1"/>
+        <rect x="7" y="32" width="6" height="3.2" rx="1" fill="#eab308"/>
+        <circle cx="10" cy="43" r="8.5" fill="url(#xBaubleRed)"/>
+        <ellipse cx="7" cy="40" rx="2.2" ry="1.3" fill="#ffffff" opacity="0.55" transform="rotate(-25 7 40)"/>
+      </g>
+
+      <g class="xmas-pine-right">
+        <path d="M1400,2 C1325,15 1250,13 1164,2" stroke="#14532d" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M1392,4 L1382,16 M1372,6 L1362,18 M1350,8 L1340,19 M1326,9 L1316,19 M1300,9 L1291,18 M1272,8 L1264,17 M1244,7 L1236,15 M1216,5 L1209,13 M1384,2 L1394,14 M1358,4 L1369,16 M1332,6 L1342,17 M1304,6 L1313,17 M1276,6 L1284,16" stroke="#166534" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M1378,5 L1366,15 M1344,7 L1334,16 M1310,8 L1301,16 M1264,7 L1255,14" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+        <!-- Neve nos ramos -->
+        <path d="M1396,1 C1358,6 1308,8 1252,4" stroke="rgba(248,250,252,0.75)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- Azevinho no canto direito -->
+        <path d="M1382,11 C1391,3 1399,8 1395,18 C1388,15 1385,17 1382,11 Z" fill="#15803d"/>
+        <path d="M1382,11 C1373,3 1365,9 1371,19 C1377,16 1380,17 1382,11 Z" fill="#166534"/>
+        <circle cx="1383" cy="11" r="2.7" fill="#dc2626"/><circle cx="1378.5" cy="13.5" r="2.5" fill="#ef4444"/><circle cx="1383.5" cy="15.5" r="2.3" fill="#b91c1c"/>
+        <!-- Sincelos de gelo -->
+        <polygon points="1352,12 1357,12 1354.5,24" fill="rgba(224,242,254,0.65)"/>
+        <polygon points="1282,10 1286,10 1284,21" fill="rgba(224,242,254,0.55)"/>
+        <!-- Bolas na margem direita -->
+        <line x1="1390" y1="14" x2="1390" y2="34" stroke="#cbd5e1" stroke-width="1.1"/>
+        <rect x="1387" y="32" width="6" height="3.2" rx="1" fill="#eab308"/>
+        <circle cx="1390" cy="43" r="8.5" fill="url(#xBaubleGold)"/>
+        <ellipse cx="1387" cy="40" rx="2.2" ry="1.3" fill="#ffffff" opacity="0.55" transform="rotate(-25 1387 40)"/>
+        <!-- Sino dourado próximo à borda -->
+        <g transform="translate(1366,14)">
+          <path d="M0,3 Q-5,10 -6,14 L6,14 Q5,10 0,3 Z" fill="#fbbf24"/>
+          <circle cx="0" cy="15" r="1.8" fill="#d97706"/>
+          <circle cx="0" cy="2" r="2.2" fill="#dc2626"/>
+        </g>
+      </g>
+
+      <!-- Fio fino com lâmpadas no topo -->
+      <path d="M236,3 Q450,18 640,4 T1020,5 Q1110,14 1164,3" stroke="rgba(203,213,225,0.45)" stroke-width="1.3" fill="none"/>
+      <g class="xmas-bulb-a"><circle cx="315" cy="10" r="11" fill="url(#xBulbWarm)"/><circle cx="315" cy="10" r="3.2" fill="#fef08a"/></g>
+      <g class="xmas-bulb-b"><circle cx="405" cy="13" r="11" fill="url(#xBulbRed)"/><circle cx="405" cy="13" r="3.2" fill="#fca5a5"/></g>
+      <g class="xmas-bulb-c"><circle cx="495" cy="12" r="11" fill="url(#xBulbGreen)"/><circle cx="495" cy="12" r="3.2" fill="#86efac"/></g>
+      <g class="xmas-bulb-a"><circle cx="585" cy="7" r="11" fill="url(#xBulbWarm)"/><circle cx="585" cy="7" r="3.2" fill="#fef08a"/></g>
+      <g class="xmas-bulb-b"><circle cx="700" cy="4" r="11" fill="url(#xBulbRed)"/><circle cx="700" cy="4" r="3.2" fill="#fca5a5"/></g>
+      <g class="xmas-bulb-c"><circle cx="815" cy="4" r="11" fill="url(#xBulbWarm)"/><circle cx="815" cy="4" r="3.2" fill="#fef08a"/></g>
+      <g class="xmas-bulb-a"><circle cx="920" cy="5" r="11" fill="url(#xBulbGreen)"/><circle cx="920" cy="5" r="3.2" fill="#86efac"/></g>
+      <g class="xmas-bulb-b"><circle cx="1025" cy="7" r="11" fill="url(#xBulbRed)"/><circle cx="1025" cy="7" r="3.2" fill="#fca5a5"/></g>
+      <g class="xmas-bulb-c"><circle cx="1105" cy="9" r="11" fill="url(#xBulbWarm)"/><circle cx="1105" cy="9" r="3.2" fill="#fef08a"/></g>
+    </svg>
+  </div>
+
+  <!-- Neve acumulada nos cantos inferiores + Boneco de neve + Árvore + Presentes -->
+  <div class="christmas-corners-layer" aria-hidden="true">
+    <!-- Canto inferior esquerdo: monte de neve + pinheirinho iluminado + boneco de neve -->
+    <svg class="xmas-corner xmas-corner-left" viewBox="0 0 210 110">
+      <!-- Banco de neve em camadas -->
+      <path d="M0,110 L0,62 Q38,44 76,66 Q128,54 176,84 Q196,94 210,110 Z" fill="rgba(226,232,240,0.92)"/>
+      <path d="M0,110 L0,76 Q46,60 92,80 Q142,68 192,110 Z" fill="#f8fafc"/>
+      <!-- Pinheirinho nevado -->
+      <rect x="27" y="64" width="6" height="12" rx="1.5" fill="#78350f"/>
+      <polygon points="30,22 10,50 50,50" fill="#15803d"/>
+      <polygon points="30,36 7,66 53,66" fill="#166534"/>
+      <path d="M22,33 L30,22 L38,33 Q30,36 22,33 Z" fill="#f8fafc" opacity="0.9"/>
+      <path d="M16,52 L24,48 L36,52 L44,49 L49,54 Q30,57 16,52 Z" fill="#f8fafc" opacity="0.85"/>
+      <polygon points="30,14 32,19 37,19 33,22 34.5,27 30,24 25.5,27 27,22 23,19 28,19" fill="#fbbf24"/>
+      <circle cx="24" cy="45" r="2.2" fill="#ef4444"/><circle cx="35" cy="42" r="2.2" fill="#fbbf24"/><circle cx="21" cy="60" r="2.4" fill="#38bdf8"/><circle cx="38" cy="58" r="2.4" fill="#ef4444"/>
+      <!-- Boneco de neve fofo -->
+      <circle cx="76" cy="69" r="14" fill="#f8fafc"/>
+      <circle cx="76" cy="49" r="10.5" fill="#ffffff"/>
+      <!-- Cachecol vermelho -->
+      <rect x="66" y="56" width="20" height="4.5" rx="2.2" fill="#dc2626"/>
+      <path d="M80,58 L87,68 L82,70 L77,59 Z" fill="#b91c1c"/>
+      <!-- Olhos e nariz de cenoura -->
+      <circle cx="72.5" cy="47.5" r="1.4" fill="#0f172a"/><circle cx="79.5" cy="47.5" r="1.4" fill="#0f172a"/>
+      <polygon points="76,49.5 84,51 76,52.5" fill="#f97316"/>
+      <!-- Cartola com neve -->
+      <rect x="64" y="38" width="24" height="3.2" rx="1.5" fill="#1e293b"/>
+      <rect x="68.5" y="29" width="15" height="10" rx="2" fill="#0f172a"/>
+      <rect x="68.5" y="36.5" width="15" height="2" fill="#dc2626"/>
+    </svg>
+
+    <!-- Canto inferior direito: monte de neve + presentes + candy cane -->
+    <svg class="xmas-corner xmas-corner-right" viewBox="0 0 210 110">
+      <path d="M210,110 L210,64 Q170,48 130,68 Q80,56 32,88 Q14,98 0,110 Z" fill="rgba(226,232,240,0.92)"/>
+      <path d="M210,110 L210,78 Q164,62 118,82 Q66,70 20,110 Z" fill="#f8fafc"/>
+      <!-- Bengala doce (Candy Cane) -->
+      <path d="M180,82 L180,46 C180,36 166,36 166,46" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+      <path d="M180,82 L180,46 C180,36 166,36 166,46" stroke="#dc2626" stroke-width="6.5" stroke-dasharray="5 6" fill="none" stroke-linecap="round"/>
+      <!-- Caixa de presente grande vermelha -->
+      <rect x="122" y="64" width="28" height="24" rx="3" fill="#dc2626"/>
+      <rect x="133.5" y="64" width="5" height="24" fill="#fbbf24"/>
+      <rect x="122" y="73.5" width="28" height="4.5" fill="#fbbf24"/>
+      <path d="M136,64 C130,56 123,61 130,64 Z" fill="#fbbf24"/><path d="M136,64 C142,56 149,61 142,64 Z" fill="#f59e0b"/>
+      <!-- Caixa de presente verde -->
+      <rect x="97" y="74" width="21" height="17" rx="2.5" fill="#15803d"/>
+      <rect x="105.5" y="74" width="4" height="17" fill="#fca5a5"/>
+      <rect x="97" y="80.5" width="21" height="3.8" fill="#fca5a5"/>
+      <circle cx="107.5" cy="73" r="2.8" fill="#ef4444"/>
+    </svg>
+  </div>
+
+  <!-- Custom Frameless Window Shell -->
+  <div class="window-frame" id="windowFrame">
+    <!-- Unified Floating Liquid Glass Topbar (substitui a barra dupla genérica) -->
+    <header class="unified-topbar glass-surface" id="dragRegion">
+      <div class="topbar-left">
+        <div class="brand-logo-wrap">
+          <img src="rikeoware-logo.png" alt="Rikeoware" class="brand-img" />
+          <svg class="xmas-santa-hat" viewBox="0 0 32 26" aria-hidden="true">
+            <path d="M5,20 C7,9 17,3 27,8 C24,11 24,14 27,17 L5,20 Z" fill="#dc2626"/>
+            <path d="M27,8 C29,9 30,13 28,16 C26,15 24,12 27,8 Z" fill="#b91c1c"/>
+            <circle cx="28.5" cy="15.5" r="3.4" fill="#f8fafc"/>
+            <rect x="3" y="18" width="21" height="5.2" rx="2.6" fill="#f8fafc"/>
+          </svg>
+        </div>
+        <h1 class="ws-title" id="pageTitle">Dashboard</h1>
+      </div>
+
+      <button class="command-capsule" id="btnCmdPalette" title="Paleta de Comandos (Ctrl+K)">
+        <svg class="svg-ico sm"><use href="#ico-search"/></svg>
+        <span class="cmd-placeholder">Buscar comandos, flags ou abas…</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <div class="topbar-right">
+        <div class="glass-segment">
+          <button class="seg-btn" id="btnTopNavSwitch" title="Alternar Sidebar / Dock Flutuante">
+            <svg class="svg-ico sm"><use href="#ico-layout"/></svg>
+            <span id="topNavSwitchLabel">Sidebar</span>
+          </button>
+          <button class="seg-btn" id="btnLiteMode" title="Alternar Liquid Glass / Modo PC Fraco">
+            <span class="pill-dot" id="liteModeDot"></span>
+            <span id="liteModeLabel">Glass</span>
+          </button>
+          <button class="seg-btn xmas-topbar-pill hidden" id="btnDisableXmasQuick" title="Modo temporário: clique para desativar o Tema de Natal">
+            <span class="xmas-dot"></span>
+            <span>Desativar Natal</span>
+          </button>
+        </div>
+
+        <button class="btn btn-primary btn-play-top" id="btnHeaderPlay">
+          <svg class="svg-ico sm"><use href="#ico-play"/></svg>
+          <span>Jogar</span>
+        </button>
+
+        <div class="win-sep"></div>
+
+        <div class="win-controls">
+          <button class="win-btn" id="btnMin" title="Minimizar"><svg class="svg-ico"><use href="#ico-min"/></svg></button>
+          <button class="win-btn" id="btnMax" title="Maximizar"><svg class="svg-ico"><use href="#ico-max"/></svg></button>
+          <button class="win-btn win-close" id="btnClose" title="Fechar para bandeja"><svg class="svg-ico"><use href="#ico-close"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell-body" id="shellBody">
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar glass-surface" id="sidebarHost">
+        <div class="sidebar-top-card">
+          <span class="sidebar-kicker">Menu</span>
+          <div class="sidebar-tool-btns">
+            <button class="icon-btn" id="btnToggleSurface" title="Alternar vidro / sólido"><svg class="svg-ico"><use href="#ico-contrast"/></svg></button>
+            <button class="icon-btn" id="btnToggleNavMode" title="Usar dock flutuante"><svg class="svg-ico"><use href="#ico-layout"/></svg></button>
+            <button class="icon-btn" id="btnCollapseSidebar" title="Recolher navegação"><svg class="svg-ico"><use href="#ico-chev-left"/></svg></button>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+          <div class="nav-active-pill" id="sidebarActivePill" aria-hidden="true"></div>
+          <div class="nav-section">Visão geral</div>
+          <button class="nav-link active" data-page="dashboard"><svg class="svg-ico"><use href="#ico-home"/></svg><span class="nav-txt">Dashboard</span></button>
+
+          <div class="nav-section">Jogar</div>
+          <button class="nav-link" data-page="accounts"><svg class="svg-ico"><use href="#ico-user"/></svg><span class="nav-txt">Contas</span></button>
+          <button class="nav-link" data-page="servers"><svg class="svg-ico"><use href="#ico-globe"/></svg><span class="nav-txt">Servidores</span></button>
+
+          <div class="nav-section">Configurar</div>
+          <button class="nav-link" data-page="fastflags"><svg class="svg-ico"><use href="#ico-flag"/></svg><span class="nav-txt">FastFlags</span></button>
+          <button class="nav-link" data-page="presets"><svg class="svg-ico"><use href="#ico-layers"/></svg><span class="nav-txt">Presets</span></button>
+          <button class="nav-link" data-page="tweaks"><svg class="svg-ico"><use href="#ico-sliders"/></svg><span class="nav-txt">Tweaks</span></button>
+          <button class="nav-link" data-page="versions"><svg class="svg-ico"><use href="#ico-box"/></svg><span class="nav-txt">Versões</span></button>
+
+          <div class="nav-section">Ferramentas</div>
+          <button class="nav-link" data-page="integrations"><svg class="svg-ico"><use href="#ico-plug"/></svg><span class="nav-txt">Integrações</span></button>
+          <button class="nav-link" data-page="logs"><svg class="svg-ico"><use href="#ico-terminal"/></svg><span class="nav-txt">Logs</span></button>
+          <button class="nav-link" data-page="noozy-ai"><svg class="svg-ico"><use href="#ico-spark"/></svg><span class="nav-txt">Rikeoware AI</span></button>
+
+          <div class="nav-section">Sistema</div>
+          <button class="nav-link" data-page="settings"><svg class="svg-ico"><use href="#ico-gear"/></svg><span class="nav-txt">Configurações</span></button>
+          <button class="nav-link" data-page="accessibility"><svg class="svg-ico"><use href="#ico-eye"/></svg><span class="nav-txt">Acessibilidade</span></button>
+        </nav>
+
+        <div class="sidebar-status-card">
+          <div class="status-card-head">
+            <span>Motor</span>
+            <span class="status-dot" id="sidebarStatusDot"></span>
+          </div>
+          <div class="status-card-val" id="sidebarStatusText">Sincronizando motor…</div>
+          <div class="status-card-sub" id="sidebarOffsetsLabel">Offsets: —</div>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <div class="workspace-col">
+        <main class="page-scroll" id="pageScroll">
+          <!-- ==================== 1. DASHBOARD ==================== -->
+          <section class="page active" id="page-dashboard">
+            <!-- Faixa aberta de sessão (sem caixa arredondada pesada) -->
+            <div class="dash-hero-strip">
+              <div class="dash-hero-main">
+                <div class="dash-live-thumb hidden" id="dashLiveThumb"></div>
+                <div style="min-width:0;flex:1;">
+                  <div class="btn-row" style="gap:10px;">
+                    <h2 class="hero-h2" id="dashHeroTitle">Pronto para iniciar</h2>
+                    <span class="live-badge" id="dashSessionBadge">Standby</span>
+                  </div>
+                  <p class="muted-sm" id="dashDeployStatus">Verificando ambiente…</p>
+                  <div class="meta-inline" style="margin-top:8px;">
+                    <span class="compat-inline" id="compatStrip"><span class="status-dot" id="compatDot"></span><span id="compatText">Verificando compatibilidade…</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="launch-stage hidden" id="launchStageBanner">
+                <span class="status-dot online"></span>
+                <span id="launchStageText">Preparando…</span>
+              </div>
+
+              <div class="btn-row wrap" style="margin-top:12px;">
+                <button class="btn btn-primary" id="btnDashPlay"><svg class="svg-ico sm"><use href="#ico-play"/></svg><span>Iniciar Roblox</span></button>
+                <button class="btn btn-glass" id="btnDashSyncVer">Sincronizar versão</button>
+                <button class="btn btn-glass" id="qaSyncOffsets">Atualizar offsets</button>
+                <button class="btn btn-glass" id="qaApplyFlags">Aplicar flags</button>
+                <button class="btn btn-ghost" id="btnDashCleanVer">Limpar antigas</button>
+                <button class="btn btn-danger-soft" id="qaKillSwitch">Kill switch</button>
+              </div>
+
+              <div class="progress-wrap hidden" id="dashDeployWrap">
+                <div class="progress-head"><span id="dashDeployLabel">Sincronizando…</span><span id="dashDeployPct">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="dashDeployFill"></div></div>
+              </div>
+            </div>
+
+            <!-- Telemetry Matrix (painel único dividido por hairlines) -->
+            <div class="bento-matrix glass-surface">
+              <div class="metric-tile">
+                <span class="card-kicker">Cliente</span>
+                <strong class="card-big" id="dashRobloxVal">Fechado</strong>
+                <span class="card-desc" id="dashRobloxDesc">Aguardando processo</span>
+              </div>
+              <div class="metric-tile">
+                <span class="card-kicker">Experiência</span>
+                <strong class="card-big" id="dashGameVal">Menu</strong>
+                <span class="card-desc" id="dashGameDesc">Nenhum lugar ativo</span>
+              </div>
+              <div class="metric-tile">
+                <span class="card-kicker">Servidor</span>
+                <strong class="card-big" id="dashServerVal">Offline</strong>
+                <span class="card-desc" id="dashServerDesc">Nenhuma região disponível</span>
+              </div>
+              <div class="metric-tile">
+                <span class="card-kicker">FastFlags</span>
+                <strong class="card-big" id="dashFlagsVal">0</strong>
+                <span class="card-desc" id="dashFlagsDesc">DF-Lock pronto</span>
+              </div>
+            </div>
+
+            <!-- Lower Split: Jogos salvos + Resumo da sessão -->
+            <div class="bento-bottom">
+              <div class="card glass-surface">
+                <div class="card-header-flex">
+                  <div>
+                    <div class="section-label">Jogos salvos</div>
+                    <p class="muted-sm">Inicie direto nas suas experiências favoritas</p>
+                  </div>
+                  <button class="btn btn-sm btn-glass" id="btnToggleAddGame">+ Adicionar</button>
+                </div>
+                <div class="inline-drawer hidden" id="addGameDrawer">
+                  <input type="text" id="gamePlaceInput" class="input" placeholder="Cole o link do Roblox ou Place ID" />
+                  <button class="btn btn-primary" id="btnSaveGame">Salvar</button>
+                  <button class="btn btn-ghost" id="btnCancelAddGame">Cancelar</button>
+                </div>
+                <div class="game-hub-grid" id="gameHubGrid"></div>
+                <div class="empty-inline hidden" id="gameHubEmpty">
+                  <strong>Nenhum jogo salvo</strong>
+                  <span>Adicione seus jogos favoritos para iniciar em 1 clique.</span>
+                </div>
+              </div>
+
+              <div class="card glass-surface flex-fill">
+                <div class="card-header-flex">
+                  <div>
+                    <div class="section-label" style="margin:0;">Atividade da sessão</div>
+                    <p class="muted-sm">Eventos recentes do cliente</p>
+                  </div>
+                  <button class="btn btn-sm btn-ghost" id="btnOpenLogsFromDash">Ver console</button>
+                </div>
+                <div class="activity-timeline" id="dashActivitySummary"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 2. CONTAS ==================== -->
+          <section class="page" id="page-accounts">
+            <p class="subtitle">Adicione contas com navegador Chromium integrado. As sessões são validadas e os jogos iniciam direto no Player.</p>
+
+            <div class="card glass-surface">
+              <div class="card-header-flex">
+                <div>
+                  <div class="section-label">Adicionar conta</div>
+                  <p class="muted-sm">Faça login seguro no navegador interno ou importe um cookie .ROBLOSECURITY.</p>
+                </div>
+                <div class="btn-row wrap">
+                  <button class="btn btn-primary" id="btnAddAccountChromium">Adicionar Conta (Chromium)</button>
+                  <button class="btn btn-glass" id="btnToggleCookieDrawer">Importar Cookie</button>
+                </div>
+              </div>
+              <div class="inline-drawer hidden" id="cookieImportDrawer">
+                <input type="password" id="cookieValueInput" class="input" placeholder="Cole o cookie .ROBLOSECURITY" />
+                <input type="text" id="cookieAliasInput" class="input input-sm" placeholder="Apelido opcional" />
+                <button class="btn btn-primary" id="btnConfirmCookieImport">Conectar</button>
+              </div>
+            </div>
+
+            <div class="section-label" style="margin-top:4px;">Contas conectadas</div>
+            <div class="stack-list" id="accountsList"></div>
+          </section>
+
+          <!-- ==================== 3. SERVIDORES ==================== -->
+          <section class="page" id="page-servers">
+            <p class="subtitle">Navegue pelos servidores com latência real e detecção de região geográfica (Brasil/SP, EUA, Europa, Ásia).</p>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="toolbar wrap">
+                <input type="text" id="serverPlaceInput" class="input" placeholder="Place ID (deixe vazio para usar o jogo aberto)" />
+                <select id="serverSortFilter" class="input select-sm">
+                  <option value="PingAsc">Menor Ping (Mais rápido)</option>
+                  <option value="PlayersAsc">Menos jogadores (Vazios)</option>
+                  <option value="PlayersDesc">Mais jogadores (Cheios)</option>
+                </select>
+                <select id="serverRegionFilter" class="input select-sm">
+                  <option value="Todas">Todas as regiões</option>
+                  <option value="América do Sul">Brasil (São Paulo)</option>
+                  <option value="América do Norte">América do Norte</option>
+                  <option value="Europa">Europa</option>
+                  <option value="Ásia/Oceania">Ásia/Oceania</option>
+                </select>
+                <button class="btn btn-primary" id="btnServerHopSp">Pular p/ Servidor SP</button>
+                <button class="btn btn-glass" id="btnServerRefresh">Atualizar</button>
+              </div>
+              <div class="stack-list" id="serversList"></div>
+            </div>
+          </section>
+
+          <!-- ==================== 4. FASTFLAGS ==================== -->
+          <section class="page" id="page-fastflags">
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div>
+                  <div class="section-label">Motor de FastFlags</div>
+                  <p class="muted-sm">Flags aplicadas em RAM (DF-Lock) + ClientAppSettings.json</p>
+                </div>
+                <div class="btn-row">
+                  <span class="live-badge" id="ffEngineBadge">Piloto Automático</span>
+                  <button class="btn btn-glass" id="btnOpenAiFromFlags">Auto-Tune IA</button>
+                </div>
+              </div>
+
+              <div class="quick-presets-strip">
+                <span class="section-label" style="margin:0;">Preset rápido</span>
+                <button class="btn btn-sm btn-glass quick-game-preset" data-preset="bluelock">Blue Lock Rivals</button>
+                <button class="btn btn-sm btn-glass quick-game-preset" data-preset="rivals">Rivals (FPS)</button>
+                <button class="btn btn-sm btn-glass quick-game-preset" data-preset="bloxfruits">Blox Fruits</button>
+                <button class="btn btn-sm btn-glass quick-game-preset" data-preset="dahood">Da Hood</button>
+              </div>
+            </div>
+
+            <div class="card glass-surface">
+              <div class="toolbar wrap" style="margin-bottom:0;">
+                <span class="section-label" style="margin:0;">Perfil ativo</span>
+                <select id="profileSelector" class="input select-md"></select>
+                <button class="btn btn-glass" id="btnDetectActiveGame">Detectar Jogo Aberto</button>
+                <button class="btn btn-glass" id="btnToggleNewProfile">+ Novo Perfil</button>
+                <button class="btn btn-danger-soft hidden" id="btnDeleteProfile">Excluir Perfil</button>
+              </div>
+              <div class="inline-drawer hidden" id="newProfileDrawer">
+                <input type="text" id="newProfileName" class="input" placeholder="Nome do perfil (ex: Blox Fruits PVP)" />
+                <input type="text" id="newProfilePlace" class="input" placeholder="Place ID ou link do Roblox" />
+                <button class="btn btn-primary" id="btnSaveNewProfile">Salvar Perfil</button>
+                <button class="btn btn-ghost" id="btnCancelNewProfile">Cancelar</button>
+              </div>
+            </div>
+
+            <div class="card glass-surface">
+              <div class="card-header-flex" style="margin-bottom:10px;">
+                <div class="btn-row">
+                  <span class="section-label" style="margin:0;">Adicionar FastFlag</span>
+                  <span class="tag-badge">Custom</span>
+                </div>
+                <button class="btn btn-sm btn-glass" id="btnOpenCatalogModal">Escolher do catálogo</button>
+              </div>
+              <div class="toolbar wrap" style="margin-bottom:0;">
+                <input type="text" id="ffNameInput" class="input" placeholder="Nome da flag (ex: DFIntTaskSchedulerTargetFps)" />
+                <input type="text" id="ffValueInput" class="input select-md" placeholder="Valor" />
+                <select id="ffTypeInput" class="input select-sm">
+                  <option value="String">String</option>
+                  <option value="Bool">Bool</option>
+                  <option value="Int">Int</option>
+                  <option value="Float">Float</option>
+                </select>
+                <button class="btn btn-primary" id="btnFfAdd">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="card glass-surface">
+              <div class="toolbar wrap">
+                <span class="section-label" style="margin:0;" id="ffCountLabel">FastFlags salvas (0)</span>
+                <div class="flex-spacer"></div>
+                <label class="inline-check"><input type="checkbox" data-setting="applyFlagsToStudio" /> Aplicar no Studio</label>
+                <input type="text" id="ffSearchInput" class="input select-md" placeholder="Buscar FastFlags…" />
+                <select id="ffTypeFilter" class="input select-sm">
+                  <option value="All">Todos</option>
+                  <option value="Bool">Bool</option>
+                  <option value="Int">Int</option>
+                  <option value="Float">Float</option>
+                  <option value="String">String</option>
+                </select>
+              </div>
+
+              <div class="toolbar wrap">
+                <button class="btn btn-primary" id="btnFfApply">Aplicar no Roblox</button>
+                <button class="btn btn-glass" id="btnFfImportJson">Colar JSON</button>
+                <button class="btn btn-glass" id="btnFfImportFile">Importar Arquivo</button>
+                <button class="btn btn-glass" id="btnFfExportFile">Exportar</button>
+                <button class="btn btn-glass" id="btnFfToggleAll">Alternar Tudo</button>
+                <button class="btn btn-glass" id="btnFfAutoFix">Diagnosticar e Reparar</button>
+                <button class="btn btn-glass" id="btnFfScanOffsets">Escanear Offsets</button>
+                <button class="btn btn-glass" id="btnFfRefreshLive">Atualizar mapa vivo</button>
+                <button class="btn btn-glass" id="btnFfRemoveMissing">Remover inexistentes</button>
+                <button class="btn btn-danger-soft" id="btnFfClearPlayer" title="Limpa ClientAppSettings.json do Roblox Player e reseta a RAM sem apagar sua lista">Limpar Roblox</button>
+                <button class="btn btn-danger-soft" id="btnFfClearStudio" title="Limpa ClientAppSettings.json do Roblox Studio sem apagar sua lista">Limpar Studio</button>
+                <button class="btn btn-danger-soft" id="btnFfClearAll">Excluir tudo</button>
+              </div>
+
+              <div class="quick-presets-strip" id="ffQuickStatusFilter" style="margin-bottom:10px;">
+                <span class="section-label" style="margin:0;">Filtro</span>
+                <button class="btn btn-sm btn-primary ff-status-pill" data-status="ALL">Todas</button>
+                <button class="btn btn-sm btn-glass ff-status-pill" data-status="RAM">RAM</button>
+                <button class="btn btn-sm btn-glass ff-status-pill" data-status="Heap">Heap</button>
+                <button class="btn btn-sm btn-glass ff-status-pill" data-status="JSON">JSON</button>
+                <button class="btn btn-sm btn-glass ff-status-pill" data-status="Inexistente">Inexistentes</button>
+                <button class="btn btn-sm btn-glass ff-status-pill" data-status="BIND">Com Atalho</button>
+              </div>
+
+              <div class="inline-drawer hidden" id="ffImportJsonDrawer">
+                <textarea id="ffImportJsonArea" class="input textarea" placeholder='{"DFIntTaskSchedulerTargetFps": 240}'></textarea>
+                <button class="btn btn-primary" id="btnFfConfirmImportJson">Importar JSON</button>
+                <button class="btn btn-ghost" id="btnFfCancelImportJson">Cancelar</button>
+              </div>
+
+              <div class="ff-table-head">
+                <span>Ativo</span>
+                <span>Nome</span>
+                <span>Status</span>
+                <span>Valor</span>
+                <span>Tipo</span>
+                <span>Atalho</span>
+                <span>Ações</span>
+              </div>
+              <div class="flags-list" id="flagsList"></div>
+              <div class="center-row hidden" id="flagsMoreWrap">
+                <button class="btn btn-glass" id="btnLoadMoreFlags">Mostrar mais flags</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 5. PRESETS ==================== -->
+          <section class="page" id="page-presets">
+            <div class="presets-layout">
+              <div class="card glass-surface glass-sheen-card">
+                <div class="card-header-flex" style="margin-bottom:10px;">
+                  <span class="section-label" style="margin:0;">Presets disponíveis</span>
+                  <input type="text" id="presetSearchInput" class="input select-md" placeholder="Filtrar presets…" />
+                </div>
+                <div class="stack-list" id="presetsList"></div>
+              </div>
+
+              <div class="card glass-surface">
+                <div class="section-label">Detalhes</div>
+                <h2 id="presetDetailTitle" style="margin:6px 0;">Selecione um preset</h2>
+                <p class="muted-sm" id="presetDetailDesc">Os FastFlags do preset podem ser ajustados depois na aba FastFlags.</p>
+                <p class="accent-text" id="presetDetailCount" style="margin:10px 0;"></p>
+                <div class="btn-row wrap">
+                  <button class="btn btn-primary" id="btnApplySelectedPreset" disabled>Aplicar preset</button>
+                  <button class="btn btn-glass" id="btnShareSelectedPreset" disabled>Compartilhar link</button>
+                  <button class="btn btn-danger-soft hidden" id="btnDeleteSelectedPreset">Excluir pessoal</button>
+                </div>
+
+                <hr class="divider" />
+                <div class="section-label">Criar preset</div>
+                <p class="muted-sm" style="margin-bottom:10px;">Salve as FastFlags ativas como um perfil reutilizável.</p>
+                <div class="stack-form">
+                  <input type="text" id="customPresetName" class="input" placeholder="Nome do preset" />
+                  <textarea id="customPresetDesc" class="input textarea-sm" placeholder="Descrição (opcional)"></textarea>
+                  <select id="customPresetVis" class="input">
+                    <option value="private">Privado · somente este PC</option>
+                    <option value="public">Público · gerar link</option>
+                  </select>
+                  <button class="btn btn-primary" id="btnSaveCustomPreset">Salvar preset das flags atuais</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 6. TWEAKS ==================== -->
+          <section class="page" id="page-tweaks">
+            <p class="subtitle">Customizações locais e reversíveis. Um backup é criado antes de qualquer alteração.</p>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="section-label">Gráficos e desempenho</div>
+              <p class="muted-sm" style="margin-bottom:12px;">Presets de renderização baseados em opções conhecidas do Roblox.</p>
+              <div class="tweaks-grid">
+                <div class="tweak-row"><span><strong>Preset de engine</strong></span><select id="twPreset" class="input select-md"><option value="Desempenho">Desempenho</option><option value="Equilibrado" selected>Equilibrado</option><option value="Qualidade">Qualidade</option><option value="Personalizado">Personalizado</option></select></div>
+                <div class="tweak-row"><span><strong>Motor gráfico</strong></span><select id="twRenderer" class="input select-md"><option value="Automático" selected>Automático</option><option value="DirectX 11">DirectX 11</option><option value="Vulkan">Vulkan</option><option value="OpenGL">OpenGL</option></select></div>
+                <div class="tweak-row"><span><strong>Texturas / Meshes / MSAA</strong></span><div class="btn-row"><select id="twTexture" class="input select-xs"><option value="1">Baixa</option><option value="2">Média</option><option value="3" selected>Alta</option></select><select id="twMesh" class="input select-xs"><option value="250">Baixo</option><option value="1500" selected>Médio</option><option value="5000">Alto</option></select><select id="twMsaa" class="input select-xs"><option value="0">0x</option><option value="2" selected>2x</option><option value="4">4x</option><option value="8">8x</option></select></div></div>
+                <div class="tweak-row"><span><strong>Opções de Engine</strong></span><div class="btn-row wrap"><label class="inline-check"><input type="checkbox" id="twDpi" /> Preservar DPI</label><label class="inline-check"><input type="checkbox" id="twPostFx" /> Reduzir pós-proc.</label><label class="inline-check"><input type="checkbox" id="twGraySky" /> Gray sky</label></div></div>
+              </div>
+              <div style="margin-top:12px;"><button class="btn btn-primary" id="btnTwApplyEngine">Aplicar preset de engine</button></div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Otimizador de texturas do terreno</strong><p class="muted-sm">Reduz a carga visual; requer reinicializar o Roblox.</p></div>
+                <div class="btn-row"><button class="btn btn-primary" id="btnTwPotato">Aplicar</button><button class="btn btn-glass" id="btnTwRestoreTex">Restaurar</button></div>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Estilo de Cursores e Miras</strong><p class="muted-sm">Altere os cursores do Roblox para clássicos (2006/2013), miras ou PNG.</p></div>
+                <div class="btn-row"><button class="btn btn-primary" id="btnTwApplyCursor">Aplicar cursor</button><button class="btn btn-glass" id="btnTwRestoreCursor">Restaurar originais</button></div>
+              </div>
+              <div class="toolbar wrap" style="margin-top:10px;margin-bottom:0;">
+                <select id="twCursorPreset" class="input select-md"><option value="Roblox2013">Clássico 2013 (Angular)</option><option value="Roblox2006">Clássico 2006 (Cartoony)</option><option value="CleanDot">Mira Ponto (Clean Dot)</option><option value="CleanCrosshair">Mira Cruzada (Clean Crosshair)</option><option value="Custom">Personalizado (Arquivo PNG)</option></select>
+                <select id="twCursorTarget" class="input select-md"><option value="Both">Cursor e Shift Lock</option><option value="Mouse">Apenas Cursor (Mouse)</option><option value="ShiftLock">Apenas Shift Lock</option></select>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Som de Morte (Death Sound)</strong><p class="muted-sm">Substitua pelo clássico "OOF" (2006–2022) ou áudio personalizado (.ogg, .wav, .mp3).</p></div>
+                <div class="btn-row wrap"><button class="btn btn-glass" id="btnTwPreviewSound">Ouvir prévia</button><button class="btn btn-primary" id="btnTwApplySound">Aplicar som</button><button class="btn btn-glass" id="btnTwRestoreSound">Restaurar original</button></div>
+              </div>
+              <div class="toolbar" style="margin-top:10px;margin-bottom:0;">
+                <select id="twSoundPreset" class="input select-md"><option value="ClassicOof">Clássico 'OOF' (2006-2022)</option><option value="Custom">Personalizado (Arquivo de áudio)</option></select>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Fonte personalizada</strong><p class="muted-sm">Aplica uma fonte TTF ou OTF; os arquivos originais são preservados.</p></div>
+                <div class="btn-row"><button class="btn btn-primary" id="btnTwApplyFont">Escolher fonte</button><button class="btn btn-glass" id="btnTwRestoreFont">Restaurar</button></div>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>FPS Unlocker</strong><p class="muted-sm">Atualiza o FramerateCap em GlobalBasicSettings_13.xml.</p></div>
+                <div class="btn-row"><input type="number" id="twFpsInput" class="input input-num" min="30" max="9999" value="240" /><button class="btn btn-primary" id="btnTwApplyFps">Aplicar</button><button class="btn btn-glass" id="btnTwRestoreFps">Liberar</button></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 7. VERSÕES ==================== -->
+          <section class="page" id="page-versions">
+            <p class="subtitle">Fixe uma versão ou mantenha o Roblox sempre atualizado na última build compatível com os offsets do noozy.app.</p>
+
+            <div class="card glass-surface">
+              <div class="card-header-flex">
+                <div>
+                  <div class="section-label">Versão oficial</div>
+                  <strong class="card-sub-title" id="verSupportedTitle">Consultando versão compatível…</strong>
+                  <p class="muted-sm" id="verStatusDetail">Pronto</p>
+                </div>
+                <div class="btn-row wrap">
+                  <button class="btn btn-glass" id="btnVerVerify">Verificar</button>
+                  <button class="btn btn-primary" id="btnVerSyncClean">Instalar Última &amp; Limpar</button>
+                  <button class="btn btn-glass" id="btnVerRepair">Reparar oficial</button>
+                  <button class="btn btn-ghost hidden" id="btnVerUnpin">Desafixar</button>
+                </div>
+              </div>
+              <div class="meta-inline" style="margin-top:10px;">
+                <span>Instalada: <code id="verInstalled">—</code></span>
+                <span>Oficial: <code id="verOfficial">—</code></span>
+                <span>Offsets noozy.app: <code id="verOffsets">—</code></span>
+                <span>Fixada: <code id="verPinned">Nenhuma</code></span>
+              </div>
+              <div class="progress-wrap hidden" id="verDeployWrap">
+                <div class="progress-head"><span id="verDeployLabel">Sincronizando…</span><span id="verDeployPct">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="verDeployFill"></div></div>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="toolbar wrap" style="margin-bottom:0;">
+                <div><div class="section-label" style="margin:0;">Instalar versão específica</div><p class="muted-xs">Cole o GUID oficial (version-…)</p></div>
+                <input type="text" id="verGuidInput" class="input" placeholder="Ex.: version-8c5a1c9e3d5f4a6b" />
+                <button class="btn btn-glass" id="btnVerInstallSpecific">Instalar e fixar</button>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><div class="section-label">Roblox Studio</div><p class="muted-sm" id="verStudioStatus">Procurando instalação do Studio…</p></div>
+                <button class="btn btn-glass" id="btnOpenStudio" disabled>Abrir Studio</button>
+              </div>
+            </div>
+
+            <div class="stack-list" id="versionsInstalledList"></div>
+          </section>
+
+          <!-- ==================== 8. INTEGRAÇÕES ==================== -->
+          <section class="page" id="page-integrations">
+            <p class="subtitle">Serviços opcionais que usam dados locais e conexões explícitas.</p>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div>
+                  <div class="btn-row"><strong>Modo Fazenda &amp; Anti-AFK</strong><span class="live-badge">AUTO-RECOVERY</span></div>
+                  <p class="muted-sm">Mantém o jogo ativo 24/7, reconecta no mesmo servidor (JobId) e economiza CPU/RAM.</p>
+                </div>
+                <input type="checkbox" class="switch" id="farmEnabledToggle" />
+              </div>
+
+              <div class="inset-panel" style="margin-top:12px;">
+                <div class="card-header-flex">
+                  <strong id="farmStatusText">Aguardando ativação do Modo Fazenda</strong>
+                  <div class="btn-row"><span class="tag-badge" id="farmUptimeBadge">Tempo: 00:00:00</span><span class="tag-badge" id="farmRejoinsBadge">Reconexões: 0</span></div>
+                </div>
+                <div class="tweaks-grid" style="margin-top:10px;">
+                  <label class="inline-check"><input type="checkbox" data-setting="farmAutoRejoin" /> Auto-Rejoin ao cair ou crashar</label>
+                  <label class="inline-check"><input type="checkbox" data-setting="farmRejoinExactServer" /> Reconectar no mesmo JobId</label>
+                  <label class="inline-check"><input type="checkbox" data-setting="farmAntiAfk" /> Prevenção Anti-AFK (sem roubar foco)</label>
+                  <label class="inline-check"><input type="checkbox" data-setting="farmSmartThrottling" /> Smart Throttling em background</label>
+                  <label class="inline-check"><input type="checkbox" data-setting="farmPreferLowPingServers" /> Priorizar servidores BR</label>
+                  <div class="btn-row"><span class="muted-sm">Ping máx:</span><input type="number" class="input input-num" data-setting="farmMaxAcceptablePingMs" min="20" max="500" /><span class="muted-xs">ms</span></div>
+                </div>
+                <div class="btn-row" style="margin-top:12px;"><button class="btn btn-glass" id="btnFarmRejoin">Testar reconexão manual</button><button class="btn btn-ghost" id="btnFarmReset">Zerar contadores</button></div>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Discord Rich Presence</strong><p class="muted-sm" id="intDiscordStatus">Mostra o jogo atual e a duração da sessão via IPC local.</p></div>
+                <div class="btn-row"><button class="btn btn-glass" id="btnIntDiscordTest">Testar RPC</button><input type="checkbox" class="switch" data-setting="discordPresenceEnabled" /></div>
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Detecção de região do servidor</strong><p class="muted-sm" id="intRegionStatus">Resolve cidade e país aproximados pelos logs.</p></div>
+                <input type="checkbox" class="switch" data-setting="regionTrackingEnabled" />
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Abrir links do Roblox pelo Rikeoware</strong><p class="muted-sm" id="intInterceptStatus">Assume o protocolo roblox-player: no Windows.</p></div>
+                <input type="checkbox" class="switch" id="interceptToggle" />
+              </div>
+            </div>
+
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><strong>Múltiplas instâncias</strong><p class="muted-sm">Permite abrir e jogar com múltiplas contas do Roblox ao mesmo tempo.</p></div>
+                <input type="checkbox" class="switch" data-setting="multiInstanceEnabled" />
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 9. LOGS ==================== -->
+          <section class="page" id="page-logs">
+            <div class="card glass-surface glass-sheen-card">
+              <div class="toolbar wrap">
+                <select id="logLevelFilter" class="input select-sm"><option value="ALL">Todos os níveis</option><option value="INFO">INFO</option><option value="WARN">WARN</option><option value="ERRO">ERRO</option></select>
+                <input type="text" id="logSearchInput" class="input" placeholder="Filtrar mensagens de log…" />
+                <button class="btn btn-glass" id="btnCopyLogs">Copiar</button>
+                <button class="btn btn-ghost" id="btnClearLogs">Limpar</button>
+              </div>
+              <div class="logs-box mono" id="logsBox"></div>
+            </div>
+          </section>
+
+          <!-- ==================== 10. RIKEOWARE AI ==================== -->
+          <section class="page" id="page-noozy-ai">
+            <div class="card glass-surface glass-sheen-card">
+              <div class="card-header-flex">
+                <div><div class="section-label">Rikeoware AI</div><p class="muted-sm">Peça otimizações de FPS, rede, gráficos ou diagnóstico de flags.</p></div>
+                <div class="btn-row wrap">
+                  <button class="btn btn-sm btn-glass ai-chip" data-prompt="Quero máximo FPS em PC fraco sem crashar">Máximo FPS (PC Fraco)</button>
+                  <button class="btn btn-sm btn-glass ai-chip" data-prompt="Quero menor ping e menos desync no PvP">Menor Ping / PvP</button>
+                  <button class="btn btn-sm btn-glass ai-chip" data-prompt="Quero gráficos equilibrados com boa fluidez">Equilibrado</button>
+                </div>
+              </div>
+              <div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg bot">Olá! Me diga o que você joga ou qual é a configuração do seu PC para eu sugerir as melhores FastFlags.</div></div>
+              <div class="toolbar" style="margin-top:12px;margin-bottom:0;">
+                <input type="text" id="aiPromptInput" class="input" placeholder="Digite sua pergunta para a Rikeoware AI…" />
+                <button class="btn btn-primary" id="btnAskAi">Enviar</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 11. CONFIGURAÇÕES ==================== -->
+          <section class="page" id="page-settings">
+            <div class="card-header-flex" style="margin-bottom:10px;">
+              <p class="subtitle">Preferências da aplicação e do mecanismo de FastFlags.</p>
+              <span class="live-badge">Local</span>
+            </div>
+
+            <details class="expander glass-surface">
+              <summary class="expander-head"><div><strong>Personalização</strong><small class="muted-sm">Aparência do Rikeoware, idioma, cores e navegação</small></div><span class="expander-arrow">&#8964;</span></summary>
+              <div class="expander-body">
+                <div class="setting-row"><div><strong>Idioma da interface</strong><small>Português, inglês ou espanhol</small></div><select class="input select-md" data-setting="language"><option value="pt-BR">Português (Brasil)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option></select></div>
+                <div class="setting-row"><div><strong>Tema da aplicação</strong><small>Modo escuro ou claro</small></div><select class="input select-md" data-setting="theme"><option value="Dark">Escuro</option><option value="Light">Claro</option><option value="System">Sistema</option></select></div>
+                <div class="setting-row"><div><strong>Tema Especial de Natal</strong><small>Temporário: ativa guirlanda, neve e enfeites (desative aqui ou no topo)</small></div><input type="checkbox" class="switch" data-setting="christmasThemeEnabled" /></div>
+                <div class="setting-row"><div><strong>Cor de destaque</strong><small>Monocromático ou sutil</small></div><select class="input select-md" data-setting="accent"><option value="Indigo">Monocromático (Padrão)</option><option value="Blue">Gelo</option><option value="Purple">Obsidiana</option><option value="Green">Esmeralda</option><option value="Rose">Rubi</option></select></div>
+                <div class="setting-row"><div><strong>Cor personalizada (Hex)</strong><small>Opcional (#RRGGBB)</small></div><div class="btn-row"><input type="text" class="input select-xs" data-setting="customAccentColor" placeholder="#E2E8F0" /><button class="btn btn-ghost btn-sm" id="btnResetCustomAccent">Padrão</button></div></div>
+                <div class="setting-row"><div><strong>Densidade da interface</strong><small>Confortável ou compacta</small></div><select class="input select-md" data-setting="density"><option value="Comfortable">Confortável</option><option value="Compact">Compacta</option></select></div>
+                <div class="setting-row"><div><strong>Modo de navegação</strong><small>Alterne entre sidebar clássica e dock flutuante</small></div><select class="input select-md" data-setting="navigationMode"><option value="Sidebar">Navegação lateral</option><option value="Top">Dock flutuante (macOS)</option></select></div>
+                <div class="setting-row"><div><strong>Lembrar posição e tamanho da janela</strong><small>Reabre no mesmo monitor e layout</small></div><input type="checkbox" class="switch" data-setting="rememberWindowLayout" /></div>
+                <div class="setting-row"><div><strong>Página inicial</strong><small>Qual tela abre ao iniciar</small></div><select class="input select-md" data-setting="startPage"><option value="dashboard">Dashboard</option><option value="fastflags">FastFlags</option><option value="presets">Presets</option><option value="servers">Servidores</option></select></div>
+                <div class="setting-row"><div><strong>Plano de fundo</strong><small>Aurora líquida, nenhum ou imagem local</small></div><div class="btn-row"><select class="input select-md" data-setting="backgroundMode"><option value="Aurora">Vidro Líquido Animado</option><option value="None">Nenhum</option><option value="Image">Imagem personalizada</option></select><button class="btn btn-glass btn-sm" id="btnPickBgImage">Escolher</button></div></div>
+              </div>
+            </details>
+
+            <details class="expander glass-surface">
+              <summary class="expander-head"><div><strong>Experiência e otimização de PC</strong><small class="muted-sm">Inicialização, auto-update Roblox e Modo PC Fraco</small></div><span class="expander-arrow">&#8964;</span></summary>
+              <div class="expander-body">
+                <div class="setting-row"><div><strong>Modo PC Fraco (Sem Blur / GPU Integrada)</strong><small>Desativa filtro SVG, blur e animações</small></div><input type="checkbox" class="switch" data-setting="lowEndModeEnabled" /></div>
+                <div class="setting-row"><div><strong>Suspender UI quando o Roblox abrir</strong><small>Libera RAM/VRAM em segundo plano</small></div><input type="checkbox" class="switch" data-setting="suspendWebUiOnPlay" /></div>
+                <div class="setting-row"><div><strong>Atualizar Roblox automaticamente ao iniciar</strong><small>Mantém o jogo compatível com os offsets do noozy.app</small></div><input type="checkbox" class="switch" data-setting="autoUpdateRobloxOnStartup" /></div>
+                <div class="setting-row"><div><strong>Limpar versões antigas do Roblox</strong><small>Apaga pastas antigas após sincronizar atualização</small></div><input type="checkbox" class="switch" data-setting="autoCleanupOldRobloxVersions" /></div>
+                <div class="setting-row"><div><strong>Aplicar ao iniciar</strong><small>Grava FastFlags ativos quando o Rikeoware abre</small></div><input type="checkbox" class="switch" data-setting="autoApply" /></div>
+                <div class="setting-row"><div><strong>Aplicar perfil por jogo automaticamente</strong><small>Carrega o perfil salvo ao detectar o jogo</small></div><input type="checkbox" class="switch" data-setting="autoApplyGameProfiles" /></div>
+                <div class="setting-row"><div><strong>Minimizar para a bandeja</strong><small>Mantém serviços ativos ao fechar a janela</small></div><input type="checkbox" class="switch" data-setting="closeToTray" /></div>
+                <div class="setting-row"><div><strong>Iniciar com o Windows</strong><small>Abre automaticamente no login</small></div><input type="checkbox" class="switch" data-setting="startWithWindows" /></div>
+                <div class="setting-row"><div><strong>Mostrar feedbacks visuais (Toasts)</strong><small>Exibe confirmações após ações</small></div><input type="checkbox" class="switch" data-setting="toastsEnabled" /></div>
+                <div class="setting-row"><div><strong>Modo concentração / Modo streaming</strong><small>Oculta toasts ou mascara IPs e IDs</small></div><div class="btn-row"><label class="inline-check"><input type="checkbox" data-setting="focusModeEnabled" /> Concentração</label><label class="inline-check"><input type="checkbox" data-setting="streamingModeEnabled" /> Streaming</label></div></div>
+              </div>
+            </details>
+
+            <details class="expander glass-surface">
+              <summary class="expander-head"><div><strong>Desempenho e FastFlags</strong><small class="muted-sm">Proteção na memória, prioridade de CPU e estabilidade</small></div><span class="expander-arrow">&#8964;</span></summary>
+              <div class="expander-body">
+                <div class="setting-row"><div><strong>Modo de aplicação e proteção</strong><small>Como o Rikeoware mantém suas flags no jogo</small></div><select class="input select-lg" data-setting="persistenceMode"><option value="0">Proteção Máxima (Heap Immunity)</option><option value="1">Vigilante Silencioso (Watchdog)</option><option value="2">Modo Combinado (Híbrido)</option><option value="3">Somente no Arquivo (JSON Only)</option></select></div>
+                <div class="setting-row"><div><strong>Frequência do vigilante</strong><small>Intervalo em segundos</small></div><select class="input select-md" data-setting="watchdogInterval"><option value="1">1 segundo</option><option value="2">2 segundos</option><option value="5">5 segundos</option><option value="10">10 segundos</option><option value="15">15 segundos</option><option value="30">30 segundos</option><option value="60">60 segundos</option></select></div>
+                <div class="setting-row"><div><strong>Resposta rápida (Timer 0.5ms)</strong><small>Reduz atraso de entrada</small></div><input type="checkbox" class="switch" data-setting="highPrecisionTimer" /></div>
+                <div class="setting-row"><div><strong>Prioridade máxima de processamento</strong><small>Foca recursos do Windows no Roblox</small></div><input type="checkbox" class="switch" data-setting="highProcessPriority" /></div>
+                <div class="setting-row"><div><strong>Foco nos núcleos de desempenho (P-Cores)</strong><small>Direciona threads para os melhores núcleos</small></div><input type="checkbox" class="switch" data-setting="cpuAffinityOptimization" /></div>
+                <div class="setting-row"><div><strong>Economia em segundo plano &amp; FPS</strong><small>Reduz FPS e limpa RAM ao minimizar o jogo</small></div><div class="btn-row"><input type="checkbox" class="switch" data-setting="backgroundThrottlingEnabled" /><select class="input select-xs" data-setting="backgroundTargetFps"><option value="15">15 FPS</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select></div></div>
+                <div class="setting-row"><div><strong>Limpeza de RAM em segundo plano</strong><small>Libera RAM ociosa quando o Roblox perde foco</small></div><input type="checkbox" class="switch" data-setting="backgroundRamCleanup" /></div>
+                <div class="setting-row"><div><strong>Bloquear telemetria e rastreamento</strong><small>Desativa envio de métricas do Roblox</small></div><input type="checkbox" class="switch" data-setting="blockTelemetry" /></div>
+                <div class="setting-row"><div><strong>Backup automático / Modo Seguro (JSON)</strong><small>Proteção antes de aplicar</small></div><div class="btn-row"><label class="inline-check"><input type="checkbox" data-setting="autoBackup" /> Backup</label><label class="inline-check"><input type="checkbox" data-setting="safeMode" /> Somente JSON</label></div></div>
+              </div>
+            </details>
+
+            <details class="expander glass-surface">
+              <summary class="expander-head"><div><strong>Discord Rich Presence</strong><small class="muted-sm">Personalização completa de atividade, textos, imagens e preview ao vivo</small></div><span class="expander-arrow">&#8964;</span></summary>
+              <div class="expander-body">
+                <div class="split-2">
+                  <div class="stack-form">
+                    <div class="setting-row"><div><strong>Tipo de atividade</strong></div><select class="input select-md" data-setting="discordRpcActivityType"><option value="Playing">Jogando</option><option value="Streaming">Transmitindo</option><option value="Listening">Ouvindo</option><option value="Watching">Assistindo</option><option value="Competing">Competindo</option></select></div>
+                    <div class="setting-row"><div><strong>Linha principal</strong></div><input type="text" class="input select-lg" data-setting="discordRpcDetails" /></div>
+                    <div class="setting-row"><div><strong>Linha de estado</strong></div><input type="text" class="input select-lg" data-setting="discordRpcState" /></div>
+                    <div class="setting-row"><div><strong>Botão 1 · Texto / URL</strong></div><div class="btn-row"><input type="text" class="input select-sm" data-setting="discordRpcButton1Label" /><input type="text" class="input select-sm" data-setting="discordRpcButton1Url" placeholder="Vazio = entrar" /></div></div>
+                    <div class="setting-row"><div><strong>Botão 2 · Texto / URL</strong></div><div class="btn-row"><input type="text" class="input select-sm" data-setting="discordRpcButton2Label" /><input type="text" class="input select-sm" data-setting="discordRpcButton2Url" /></div></div>
+                    <div class="btn-row wrap">
+                      <label class="inline-check"><input type="checkbox" data-setting="discordRpcShowAccount" /> Conta</label>
+                      <label class="inline-check"><input type="checkbox" data-setting="discordRpcShowServer" /> Servidor</label>
+                      <label class="inline-check"><input type="checkbox" data-setting="discordRpcShowTimestamps" /> Tempo</label>
+                      <label class="inline-check"><input type="checkbox" data-setting="discordRpcShowWhenRobloxClosed" /> Mesmo fechado</label>
+                    </div>
+                  </div>
+                  <div class="inset-panel">
+                    <div class="card-header-flex"><span class="section-label" style="margin:0;">Preview do Discord</span><button class="btn btn-sm btn-glass" id="btnRpcTestSettings">Testar agora</button></div>
+                    <div class="rpc-preview-card">
+                      <div class="rpc-head"><img src="rikeoware-logo.png" alt="Rikeoware" class="brand-img" /><div><strong>Rikeoware</strong><div class="muted-xs">Roblox Optimizer</div></div></div>
+                      <strong id="rpcPreviewDetails">Fish an Anime RNG</strong>
+                      <div class="muted-sm" id="rpcPreviewState">Rikeoware • Jogando agora</div>
+                      <div class="muted-xs" style="margin-top:6px;">00:24 em sessão</div>
+                      <div class="btn-row" style="margin-top:10px;"><span class="rpc-btn" id="rpcPreviewBtn1">Entrar no jogo</span><span class="rpc-btn" id="rpcPreviewBtn2">Discord</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="expander glass-surface">
+              <summary class="expander-head"><div><strong>Suporte e manutenção</strong><small class="muted-sm">Diagnóstico, histórico, sessões, limpeza e backup completo</small></div><span class="expander-arrow">&#8964;</span></summary>
+              <div class="expander-body">
+                <div class="setting-row"><div><strong>Tutorial guiado com voz</strong><small>Tour interativo pelas principais abas do Rikeoware</small></div><button class="btn btn-glass" id="btnReplayTutorial">Rever tutorial</button></div>
+                <div class="setting-row"><div><strong>Migrar configurações do Rikeoware</strong><small>Importa suas flags, presets, contas e preferências antigas para o Rikeoware</small></div><button class="btn btn-glass" id="btnMigrateRikeoware">Migrar agora</button></div>
+                <div class="setting-row"><div><strong>Diagnóstico do sistema</strong><small>Verifica Roblox, FastFlags, memória e integrações</small></div><button class="btn btn-glass" id="btnOpenDiagnostics">Executar diagnóstico</button></div>
+                <div class="setting-row"><div><strong>Histórico de alterações</strong><small>Consulte aplicações, limpezas e restaurações</small></div><button class="btn btn-glass" id="btnOpenHistory">Ver histórico</button></div>
+                <div class="setting-row"><div><strong>Central de sessões</strong><small>Veja duração, jogo e servidor das últimas sessões</small></div><button class="btn btn-glass" id="btnOpenSessions">Ver sessões</button></div>
+                <div class="setting-row"><div><strong>Limpeza e armazenamento</strong><small>Analise logs, cache e backups antigos</small></div><button class="btn btn-glass" id="btnOpenCleanup">Abrir limpeza</button></div>
+                <div class="setting-row"><div><strong>Desfazer última aplicação</strong><small>Restaura o último backup do ClientAppSettings.json</small></div><button class="btn btn-glass" id="btnRestoreLatestFlags">Restaurar backup</button></div>
+                <div class="setting-row"><div><strong>Backup completo (.noozybackup)</strong><small>Exporte ou restaure configurações, flags, perfis e contas</small></div><div class="btn-row"><button class="btn btn-glass" id="btnImportFullBackup">Restaurar</button><button class="btn btn-glass" id="btnExportFullBackup">Exportar</button></div></div>
+              </div>
+            </details>
+          </section>
+
+          <!-- ==================== 12. ACESSIBILIDADE ==================== -->
+          <section class="page" id="page-accessibility">
+            <div class="card-header-flex" style="margin-bottom:10px;">
+              <p class="subtitle">Zoom da interface, proporções, alto contraste e filtros de daltonismo.</p>
+              <span class="live-badge">Acessibilidade</span>
+            </div>
+
+            <div class="card glass-surface">
+              <div class="section-label">Zoom e escala da interface</div>
+              <div class="setting-row"><div><strong>Escala da interface (Zoom)</strong><small>Amplia elementos proporcionalmente sem cortar a janela</small></div><select class="input select-md" data-setting="uiScalePercent"><option value="80">80% (Compacto)</option><option value="90">90% (Reduzido)</option><option value="100">100% (Padrão)</option><option value="110">110% (Ampliado)</option><option value="125">125% (Médio)</option><option value="150">150% (Grande)</option></select></div>
+              <div class="setting-row"><div><strong>Tamanho do texto</strong><small>Aumenta a fonte dos textos e descrições</small></div><select class="input select-md" data-setting="textScalePercent"><option value="100">100% (Normal)</option><option value="110">110% (Médio)</option><option value="120">120% (Grande)</option><option value="130">130% (Muito grande)</option><option value="140">140% (Máximo)</option></select></div>
+            </div>
+
+            <div class="card glass-surface">
+              <div class="section-label">Dimensões da janela</div>
+              <div class="setting-row"><div><strong>Predefinição de tamanho</strong><small>Adapta a janela ao seu monitor</small></div><div class="btn-row"><select class="input select-md" data-setting="windowScalePreset"><option value="Default">Padrão (1200 x 760)</option><option value="Medium">Confortável (1360 x 840)</option><option value="Large">Grande (1500 x 920)</option><option value="Wide">Ampla (1680 x 1000)</option><option value="Full">Muito Grande (1920 x 1080)</option></select><button class="btn btn-glass" id="btnCenterWindow">Centralizar</button></div></div>
+            </div>
+
+            <div class="card glass-surface">
+              <div class="section-label">Visão, contraste e movimento</div>
+              <div class="setting-row"><div><strong>Modo Alto Contraste</strong><small>Fundo escuro puro e bordas de alta visibilidade</small></div><input type="checkbox" class="switch" data-setting="highContrastMode" /></div>
+              <div class="setting-row"><div><strong>Filtro de cores (Daltonismo)</strong><small>Adapta cores de destaque e status</small></div><select class="input select-lg" data-setting="colorFilterMode"><option value="None">Desativado</option><option value="Protanopia">Protanopia</option><option value="Deuteranopia">Deuteranopia</option><option value="Tritanopia">Tritanopia</option><option value="Grayscale">Escala de cinza</option></select></div>
+              <div class="setting-row"><div><strong>Reduzir movimento e transições</strong><small>Desativa animações contínuas</small></div><input type="checkbox" class="switch" data-setting="reduceMotion" /></div>
+              <div style="margin-top:12px;"><button class="btn btn-ghost" id="btnResetAccessibility">Restaurar padrões de acessibilidade</button></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- FLOATING MACOS LIQUID GLASS DOCK -->
+    <div class="floating-dock-wrap hidden" id="floatingDockWrap">
+      <nav class="floating-dock glass-surface" id="floatingDock">
+        <button class="dock-btn active" data-page="dashboard" data-tip="Dashboard"><svg class="svg-ico"><use href="#ico-home"/></svg></button>
+        <button class="dock-btn" data-page="accounts" data-tip="Contas"><svg class="svg-ico"><use href="#ico-user"/></svg></button>
+        <button class="dock-btn" data-page="servers" data-tip="Servidores"><svg class="svg-ico"><use href="#ico-globe"/></svg></button>
+        <span class="dock-sep"></span>
+        <button class="dock-btn" data-page="fastflags" data-tip="FastFlags"><svg class="svg-ico"><use href="#ico-flag"/></svg></button>
+        <button class="dock-btn" data-page="presets" data-tip="Presets"><svg class="svg-ico"><use href="#ico-layers"/></svg></button>
+        <button class="dock-btn" data-page="tweaks" data-tip="Tweaks"><svg class="svg-ico"><use href="#ico-sliders"/></svg></button>
+        <button class="dock-btn" data-page="versions" data-tip="Versões"><svg class="svg-ico"><use href="#ico-box"/></svg></button>
+        <span class="dock-sep"></span>
+        <button class="dock-btn" data-page="integrations" data-tip="Integrações"><svg class="svg-ico"><use href="#ico-plug"/></svg></button>
+        <button class="dock-btn" data-page="noozy-ai" data-tip="Rikeoware AI"><svg class="svg-ico"><use href="#ico-spark"/></svg></button>
+        <button class="dock-btn" data-page="logs" data-tip="Logs"><svg class="svg-ico"><use href="#ico-terminal"/></svg></button>
+        <button class="dock-btn" data-page="settings" data-tip="Configurações"><svg class="svg-ico"><use href="#ico-gear"/></svg></button>
+        <button class="dock-btn" data-page="accessibility" data-tip="Acessibilidade"><svg class="svg-ico"><use href="#ico-eye"/></svg></button>
+        <span class="dock-sep"></span>
+        <button class="dock-btn" id="btnDockToSidebar" data-tip="Usar Sidebar"><svg class="svg-ico"><use href="#ico-layout"/></svg></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="cmdOverlay">
+    <div class="modal-card glass-surface cmd-card">
+      <div class="cmd-search-wrap">
+        <svg class="svg-ico sm"><use href="#ico-search"/></svg>
+        <input type="text" id="cmdSearchInput" class="cmd-input" placeholder="Pesquisar ação ou página… (↑↓ navegar · Enter abrir · Esc fechar)" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="stack-list cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- GENERIC TOOL MODAL -->
+  <div class="modal-backdrop hidden" id="toolModalOverlay">
+    <div class="modal-card glass-surface tool-card">
+      <div class="card-header-flex" style="margin-bottom:12px;">
+        <h2 id="toolModalTitle">Ferramenta</h2>
+        <button class="win-btn" id="btnCloseToolModal"><svg class="svg-ico"><use href="#ico-close"/></svg></button>
+      </div>
+      <div id="toolModalBody"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO DE TEMA DE NATAL NA INSTALAÇÃO -->
+  <div class="christmas-offer-card hidden" id="christmasOfferCard" role="dialog" aria-label="Tema de Natal Rikeoware">
+    <svg class="xmas-offer-art" viewBox="0 0 360 72" aria-hidden="true">
+      <path d="M0,16 Q85,34 180,14 T360,18" stroke="#166534" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M18,18 L30,30 M46,21 L56,33 M74,23 L84,35 M108,21 L118,32 M238,16 L248,28 M274,18 L284,30 M312,18 L322,30 M342,17 L350,29" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="62" y1="22" x2="62" y2="41" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="62" cy="49" r="9" fill="#dc2626"/>
+      <line x1="298" y1="18" x2="298" y2="38" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="298" cy="46" r="8.5" fill="#eab308"/>
+      <path d="M180,4 L184,13 L194,14 L186,21 L188,31 L180,26 L172,31 L174,21 L166,14 L176,13 Z" fill="#fbbf24"/>
+      <circle cx="115" cy="14" r="3" fill="#fde047"/><circle cx="242" cy="13" r="3" fill="#fca5a5"/>
+      <path d="M168,14 C156,4 146,12 152,22 Z" fill="#15803d"/><path d="M192,14 C204,4 214,12 208,22 Z" fill="#15803d"/>
+      <circle cx="177" cy="21" r="2.8" fill="#ef4444"/><circle cx="183" cy="21" r="2.8" fill="#dc2626"/>
+    </svg>
+    <div class="xmas-offer-body">
+      <div class="card-header-flex">
+        <div>
+          <div class="section-label" style="color:#fcd34d;">EDIÇÃO ESPECIAL DE FIM DE ANO</div>
+          <strong style="font-size:15px;">Tema de Natal disponível no Rikeoware</strong>
+        </div>
+        <button class="win-btn" id="btnDismissXmasOfferX" title="Fechar"><svg class="svg-ico sm"><use href="#ico-close"/></svg></button>
+      </div>
+      <p class="muted-sm" style="margin-top:6px;">
+        Instalação concluída! Ative decorações reais de Natal com neve caindo, guirlanda de pinheiro, luzes piscantes e enfeites na interface.
+      </p>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-xmas-cta" id="btnAcceptXmasTheme">Ativar Tema de Natal</button>
+        <button class="btn btn-glass" id="btnDeclineXmasTheme">Agora não</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA INICIAL DE IDIOMA (PRIMEIRA ABERTURA) -->
+  <div class="modal-backdrop hidden" id="langWelcomeOverlay" role="dialog" aria-label="Selecionar idioma inicial">
+    <div class="modal-card glass-surface lang-welcome-card">
+      <div class="lang-welcome-head">
+        <img src="rikeoware-logo.png" alt="Rikeoware" class="brand-img" />
+        <div>
+          <h2 style="margin:0; font-size:17px;">Bem-vindo ao Rikeoware</h2>
+          <p class="muted-sm" style="margin:2px 0 0;">Escolha seu idioma principal · Choose your language · Elige tu idioma</p>
+        </div>
+      </div>
+      <div class="lang-grid" id="langWelcomeGrid">
+        <button class="lang-option active" data-lang="pt-BR">
+          <strong>Português (Brasil)</strong>
+          <small>Interface e voz em português</small>
+        </button>
+        <button class="lang-option" data-lang="en-US">
+          <strong>English (US)</strong>
+          <small>English interface and voice</small>
+        </button>
+        <button class="lang-option" data-lang="es-ES">
+          <strong>Español</strong>
+          <small>Interfaz y voz en español</small>
+        </button>
+      </div>
+      <div class="lang-welcome-foot">
+        <small class="muted-xs">Você pode alterar depois em Configurações.</small>
+        <button class="btn btn-primary" id="btnLangWelcomeContinue">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUTORIAL INTERATIVO COM VOZ (FISH AUDIO) -->
+  <div class="tour-overlay hidden" id="tourOverlay" role="dialog" aria-label="Tutorial do Rikeoware">
+    <div class="tour-spotlight" id="tourSpotlight"></div>
+    <div class="tour-card glass-surface" id="tourCard">
+      <div class="tour-head">
+        <div class="tour-step-meta">
+          <span class="tour-step-counter" id="tourStepCounter">PASSO 1 DE 5</span>
+          <div class="tour-wave" id="tourWave" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="tour-audio-controls">
+          <button class="win-btn" id="btnTourReplayAudio" title="Ouvir novamente">&#9654;</button>
+          <button class="win-btn" id="btnTourMute" title="Silenciar voz">&#128266;</button>
+          <button class="win-btn" id="btnTourSkipX" title="Pular tutorial"><svg class="svg-ico sm"><use href="#ico-close"/></svg></button>
+        </div>
+      </div>
+      <h3 class="tour-title" id="tourTitle">Bem-vindo ao Rikeoware</h3>
+      <p class="tour-text" id="tourText"></p>
+      <div class="tour-dots" id="tourDots"></div>
+      <div class="tour-footer">
+        <button class="btn btn-ghost btn-sm" id="btnTourSkip">Pular</button>
+        <div class="btn-row">
+          <button class="btn btn-glass btn-sm" id="btnTourPrev">Anterior</button>
+          <button class="btn btn-primary btn-sm" id="btnTourNext">Próximo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
