@@ -1115,7 +1115,7 @@ public sealed class UiBridgeService : IDisposable
         object result = new
         {
             appName = "Rikeoware",
-            version = "2.0.0",
+            version = "0.5.0",
             status = snapshot,
             settings = SerializeSettings(_services.Settings.Current),
             games = GetGameHubList(),

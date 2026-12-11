@@ -1,6 +1,6 @@
 #define MyAppName "Rikeoware"
-#define MyAppVersion "2.0.0"
-#define MyAppDisplayVersion "2.0.0"
+#define MyAppVersion "0.5.0"
+#define MyAppDisplayVersion "0.5.0"
 #define MyAppPublisher "GuiiDEV1"
 #define MyAppURL "https://github.com/GuiiDEV1/Rikeoware"
 #define MyAppExeName "Rikeoware.exe"

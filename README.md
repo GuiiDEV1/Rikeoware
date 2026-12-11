@@ -106,7 +106,7 @@ Em builds recentes do Roblox, muitas flags definidas apenas em `ClientAppSetting
 Rikeoware/
 ├── assets/                          # Ícone (.ico) e logos oficiais
 ├── installer/
-│   └── Rikeoware.iss                # Script Inno Setup 6 (gera Rikeoware-Setup-2.0.0.exe)
+│   └── Rikeoware.iss                # Script Inno Setup 6 (gera Rikeoware-Setup-0.5.0.exe)
 ├── src/
 │   ├── Rikeoware/                   # Aplicação principal Windows (WPF + WebView2)
 │   │   ├── Controls/                # Controles WPF reutilizáveis
@@ -154,7 +154,7 @@ python tools\build_windows_release.py
 ```
 Saídas geradas:
 - **Executável standalone (sem instalação)**: `release\Rikeoware\Rikeoware.exe`
-- **Instalador Windows**: `dist-installer\Rikeoware-Setup-2.0.0.exe`
+- **Instalador Windows**: `dist-installer\Rikeoware-Setup-0.5.0.exe`
 
 Parâmetros suportados pelo executável:
 - `--portable`: inicia sem depender de instalação no sistema.
