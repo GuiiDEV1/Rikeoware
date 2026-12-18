@@ -1811,6 +1811,7 @@
       renderLogs();
       loadDeploymentDashboard();
       invoke("monitor.refresh").then(renderStatus).catch(() => {});
+      setTimeout(() => invoke("app.checkUpdate", { openBrowser: false }).then((r) => { if (r?.hasUpdate) showToast(r.message, "info"); }).catch(() => {}), 3000);
       if (data.settings?.startPage && PAGE_TITLES[data.settings.startPage]) {
         switchPage(data.settings.startPage);
       } else {
