@@ -1008,8 +1008,13 @@
     document.getElementById("qaSyncOffsets")?.addEventListener("click", () => invoke("flags.syncOffsets").then((r) => showToast(r.message, r.success ? "success" : "error")));
     document.getElementById("qaKillSwitch")?.addEventListener("click", () => invoke("flags.clear").then((r) => showToast(r.message, r.success ? "success" : "error")));
 
-    document.getElementById("btnDashSyncVer").addEventListener("click", () => invoke("deployment.syncAndClean").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadDeploymentDashboard(); }));
-    document.getElementById("btnDashCleanVer").addEventListener("click", () => invoke("deployment.cleanup").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadDeploymentDashboard(); }));
+    document.getElementById("btnDashSyncVer").addEventListener("click", () => {
+      showToast("Sincronizando versão do Roblox…", "info");
+      invoke("deployment.syncAndClean").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadDeploymentDashboard(); }).catch((e) => showToast(e?.message || "Erro ao sincronizar.", "error"));
+    });
+    document.getElementById("btnDashCleanVer").addEventListener("click", () => {
+      invoke("deployment.cleanup").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadDeploymentDashboard(); }).catch((e) => showToast(e?.message || "Erro ao limpar.", "error"));
+    });
 
     // Game Hub
     document.getElementById("btnToggleAddGame").addEventListener("click", () => document.getElementById("addGameDrawer").classList.toggle("hidden"));
@@ -1325,7 +1330,10 @@
 
     // Versions
     document.getElementById("btnVerVerify").addEventListener("click", loadVersions);
-    document.getElementById("btnVerSyncClean").addEventListener("click", () => invoke("deployment.syncAndClean").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadVersions(); }));
+    document.getElementById("btnVerSyncClean").addEventListener("click", () => {
+      showToast("Sincronizando versão do Roblox…", "info");
+      invoke("deployment.syncAndClean").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadVersions(); }).catch((e) => showToast(e?.message || "Erro ao sincronizar.", "error"));
+    });
     document.getElementById("btnVerRepair").addEventListener("click", () => invoke("deployment.repair").then((r) => { showToast(r.message, r.success ? "success" : "error"); loadVersions(); }));
     document.getElementById("btnVerUnpin").addEventListener("click", () => invoke("deployment.pin", { versionGuid: null }).then(() => { showToast("Versão desafixada.", "info"); loadVersions(); }));
     document.getElementById("btnVerInstallSpecific").addEventListener("click", () => invoke("deployment.deploySpecific", { versionGuid: document.getElementById("verGuidInput").value }).then((r) => { showToast(r.message, r.success ? "success" : "error"); loadVersions(); }));

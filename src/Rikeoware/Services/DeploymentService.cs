@@ -147,6 +147,10 @@ public sealed class DeploymentService(LogService log, Func<bool>? isRobloxRunnin
 
     public async Task<DeploymentResult> DeployAsync(string versionGuid, bool forceRepair, IProgress<DeploymentProgress>? progress = null, CancellationToken cancellationToken = default)
     {
+        if (_syncLock.CurrentCount == 0)
+        {
+            log.Info($"Deployment: sincronização de {versionGuid} já em andamento; aguardando conclusão...");
+        }
         await _syncLock.WaitAsync(cancellationToken);
         try
         {
@@ -173,15 +177,21 @@ public sealed class DeploymentService(LogService log, Func<bool>? isRobloxRunnin
                 var packages = await DownloadManifestAsync(versionGuid, cancellationToken);
                 if (packages.Count == 0) throw new InvalidDataException("O manifesto não contém pacotes utilizáveis.");
 
+                log.Info($"Deployment: baixando {packages.Count} pacotes da versão {versionGuid}...");
                 progress?.Report(new("download", null, 0, packages.Count));
-                for (var index = 0; index < packages.Count; index++)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    var package = packages[index];
-                    var packagePath = Path.Combine(tempRoot, Path.GetFileName(package.FileName));
-                    await DownloadPackageAsync(versionGuid, package, packagePath, index, packages.Count, progress, cancellationToken);
-                }
+                var downloadedCount = 0;
+                await Parallel.ForEachAsync(
+                    packages.Select((package, index) => (package, index)),
+                    new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = cancellationToken },
+                    async (item, ct) =>
+                    {
+                        var packagePath = Path.Combine(tempRoot, Path.GetFileName(item.package.FileName));
+                        await DownloadPackageAsync(versionGuid, item.package, packagePath, item.index, packages.Count, progress, ct);
+                        var done = Interlocked.Increment(ref downloadedCount);
+                        progress?.Report(new("download", item.package.FileName, done, packages.Count));
+                    });
 
+                log.Info($"Deployment: extraindo {packages.Count} pacotes de {versionGuid}...");
                 progress?.Report(new("extract", null, 0, packages.Count));
                 Directory.CreateDirectory(versionRoot);
                 for (var index = 0; index < packages.Count; index++)
@@ -342,10 +352,10 @@ public sealed class DeploymentService(LogService log, Func<bool>? isRobloxRunnin
         try
         {
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeoutCts.CancelAfter(TimeSpan.FromSeconds(4));
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(6));
             using var response = await Client.GetAsync(VersionApiUrl, timeoutCts.Token);
             response.EnsureSuccessStatusCode();
-            using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+            using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeoutCts.Token));
             if (document.RootElement.TryGetProperty("clientVersionUpload", out var value))
                 return value.GetString();
         }
@@ -353,7 +363,7 @@ public sealed class DeploymentService(LogService log, Func<bool>? isRobloxRunnin
         {
             throw;
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException)
         {
             log.Warning($"Deployment: API oficial indisponível ({ex.Message}).");
         }
@@ -406,26 +416,48 @@ public sealed class DeploymentService(LogService log, Func<bool>? isRobloxRunnin
 
     private async Task DownloadPackageAsync(string versionGuid, PackageInfo package, string target, int index, int total, IProgress<DeploymentProgress>? progress, CancellationToken cancellationToken)
     {
+        if (File.Exists(target))
+        {
+            try
+            {
+                await VerifyMd5Async(target, package.Md5, cancellationToken);
+                return;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch
+            {
+                try { File.Delete(target); } catch { }
+            }
+        }
+
         var partial = target + ".part";
         Exception? lastError = null;
         foreach (var baseUri in CdnBases)
         {
+            using var stallCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             try
             {
                 var uri = new Uri(baseUri, versionGuid + "-" + package.FileName);
                 long transferred = 0;
                 long? totalBytes;
-                using (var response = await Client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken))
+                stallCts.CancelAfter(TimeSpan.FromSeconds(15));
+                using (var response = await Client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, stallCts.Token))
                 {
                     response.EnsureSuccessStatusCode();
                     totalBytes = response.Content.Headers.ContentLength ?? (package.PackedSize > 0 ? package.PackedSize : null);
-                    await using (var input = await response.Content.ReadAsStreamAsync(cancellationToken))
+                    await using (var input = await response.Content.ReadAsStreamAsync(stallCts.Token))
                     await using (var output = new FileStream(partial, FileMode.Create, FileAccess.Write, FileShare.None, 128 * 1024, useAsync: true))
                     {
                         var buffer = new byte[128 * 1024];
                         int read;
-                        while ((read = await input.ReadAsync(buffer.AsMemory(), cancellationToken)) > 0)
+                        while (true)
                         {
+                            stallCts.CancelAfter(TimeSpan.FromSeconds(15));
+                            read = await input.ReadAsync(buffer.AsMemory(), stallCts.Token);
+                            if (read <= 0) break;
                             await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
                             transferred += read;
                             progress?.Report(new("download", package.FileName, index, total, transferred, totalBytes));
@@ -438,19 +470,18 @@ public sealed class DeploymentService(LogService log, Func<bool>? isRobloxRunnin
                 // is still open. Keep this outside the stream scope.
                 File.Move(partial, target, true);
                 await VerifyMd5Async(target, package.Md5, cancellationToken);
-                progress?.Report(new("download", package.FileName, index + 1, total, transferred, totalBytes));
                 return;
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
                 throw;
             }
-            catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or TaskCanceledException)
+            catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or TaskCanceledException or OperationCanceledException)
             {
                 lastError = ex;
                 try { if (File.Exists(partial)) File.Delete(partial); } catch { }
                 try { if (File.Exists(target)) File.Delete(target); } catch { }
-                log.Warning($"Deployment: pacote {package.FileName} falhou em {baseUri.Host}; tentando fallback.");
+                log.Warning($"Deployment: pacote {package.FileName} falhou/travou em {baseUri.Host}; tentando fallback.");
             }
         }
         throw new IOException($"Não foi possível baixar {package.FileName}.", lastError);

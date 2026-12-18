@@ -1194,27 +1194,49 @@ public sealed class UiBridgeService : IDisposable
             };
         }).ToList();
 
-    private async Task<object> RunDeploymentSyncAsync()
+    private Task<object>? _activeDeploySyncTask;
+
+    private Task<object> RunDeploymentSyncAsync()
     {
-        _deployCts?.Cancel();
+        if (_activeDeploySyncTask is { IsCompleted: false } inFlight)
+            return inFlight;
+
         _deployCts = new CancellationTokenSource();
-        var progress = new Progress<DeploymentProgress>(p => EmitEvent("deploymentProgress", p));
-        var (updated, result, cleanup) = await _services.Deployment
-            .EnsureLatestVersionAndCleanupAsync(progress, _services.Settings.Current.AutoCleanupOldRobloxVersions, _deployCts.Token)
-            .ConfigureAwait(false);
+        var token = _deployCts.Token;
+        _activeDeploySyncTask = RunDeploymentSyncCoreAsync(token);
+        return _activeDeploySyncTask;
+    }
 
-        if (result.Success && !string.IsNullOrWhiteSpace(result.VersionGuid))
+    private async Task<object> RunDeploymentSyncCoreAsync(CancellationToken token)
+    {
+        _services.Log.Info("Deployment: iniciando sincronização com a versão oficial do Roblox...");
+        try
         {
-            await _services.Memory.LoadOffsetsAsync(result.VersionGuid).ConfigureAwait(false);
+            var progress = new Progress<DeploymentProgress>(p => EmitEvent("deploymentProgress", p));
+            var (updated, result, cleanup) = await _services.Deployment
+                .EnsureLatestVersionAndCleanupAsync(progress, _services.Settings.Current.AutoCleanupOldRobloxVersions, token)
+                .ConfigureAwait(false);
+
+            if (result.Success && !string.IsNullOrWhiteSpace(result.VersionGuid))
+            {
+                await _services.Memory.LoadOffsetsAsync(result.VersionGuid).ConfigureAwait(false);
+            }
+
+            var msg = cleanup is { RemovedCount: > 0 } ? $"{result.Message} {cleanup.Message}" : result.Message;
+            _services.Log.Info($"Deployment: {msg}");
+            return new
+            {
+                updated,
+                success = result.Success,
+                versionGuid = result.VersionGuid,
+                message = msg
+            };
         }
-
-        return new
+        catch (Exception ex)
         {
-            updated,
-            success = result.Success,
-            versionGuid = result.VersionGuid,
-            message = cleanup is { RemovedCount: > 0 } ? $"{result.Message} {cleanup.Message}" : result.Message
-        };
+            _services.Log.Warning($"Deployment: erro ao sincronizar ({ex.Message}).");
+            return new { updated = false, success = false, versionGuid = "", message = ex.Message };
+        }
     }
 
     private async Task<object> LaunchRobloxWithAutoUpdateAsync()
