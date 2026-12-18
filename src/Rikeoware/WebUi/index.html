@@ -276,7 +276,6 @@
           <div class="nav-section">Ferramentas</div>
           <button class="nav-link" data-page="integrations"><svg class="svg-ico"><use href="#ico-plug"/></svg><span class="nav-txt">Integrações</span></button>
           <button class="nav-link" data-page="logs"><svg class="svg-ico"><use href="#ico-terminal"/></svg><span class="nav-txt">Logs</span></button>
-          <button class="nav-link" data-page="noozy-ai"><svg class="svg-ico"><use href="#ico-spark"/></svg><span class="nav-txt">Rikeoware AI</span></button>
 
           <div class="nav-section">Sistema</div>
           <button class="nav-link" data-page="settings"><svg class="svg-ico"><use href="#ico-gear"/></svg><span class="nav-txt">Configurações</span></button>
@@ -428,6 +427,7 @@
                 <input type="text" id="serverPlaceInput" class="input" placeholder="Place ID (deixe vazio para usar o jogo aberto)" />
                 <select id="serverSortFilter" class="input select-sm">
                   <option value="PingAsc">Menor Ping (Mais rápido)</option>
+                  <option value="LowPlayers">Quase vazios (1–3 jogadores)</option>
                   <option value="PlayersAsc">Menos jogadores (Vazios)</option>
                   <option value="PlayersDesc">Mais jogadores (Cheios)</option>
                 </select>
@@ -455,7 +455,6 @@
                 </div>
                 <div class="btn-row">
                   <span class="live-badge" id="ffEngineBadge">Piloto Automático</span>
-                  <button class="btn btn-glass" id="btnOpenAiFromFlags">Auto-Tune IA</button>
                 </div>
               </div>
 
@@ -583,8 +582,10 @@
                 <h2 id="presetDetailTitle" style="margin:6px 0;">Selecione um preset</h2>
                 <p class="muted-sm" id="presetDetailDesc">Os FastFlags do preset podem ser ajustados depois na aba FastFlags.</p>
                 <p class="accent-text" id="presetDetailCount" style="margin:10px 0;"></p>
+                <div id="presetDetailFlags" class="stack-list" style="margin:8px 0 12px;max-height:170px;overflow:auto;"></div>
                 <div class="btn-row wrap">
                   <button class="btn btn-primary" id="btnApplySelectedPreset" disabled>Aplicar preset</button>
+                  <button class="btn btn-glass" id="btnExportSelectedPreset" disabled>Exportar .json</button>
                   <button class="btn btn-glass" id="btnShareSelectedPreset" disabled>Compartilhar link</button>
                   <button class="btn btn-danger-soft hidden" id="btnDeleteSelectedPreset">Excluir pessoal</button>
                 </div>
@@ -666,7 +667,7 @@
 
           <!-- ==================== 7. VERSÕES ==================== -->
           <section class="page" id="page-versions">
-            <p class="subtitle">Fixe uma versão ou mantenha o Roblox sempre atualizado na última build compatível com os offsets do noozy.app.</p>
+            <p class="subtitle">Fixe uma versão ou mantenha o Roblox sempre atualizado na última build compatível com os offsets do getvexor.fyi.</p>
 
             <div class="card glass-surface">
               <div class="card-header-flex">
@@ -685,7 +686,7 @@
               <div class="meta-inline" style="margin-top:10px;">
                 <span>Instalada: <code id="verInstalled">—</code></span>
                 <span>Oficial: <code id="verOfficial">—</code></span>
-                <span>Offsets noozy.app: <code id="verOffsets">—</code></span>
+                <span>Offsets Vexor: <code id="verOffsets">—</code></span>
                 <span>Fixada: <code id="verPinned">Nenhuma</code></span>
               </div>
               <div class="progress-wrap hidden" id="verDeployWrap">
@@ -776,34 +777,19 @@
             <div class="card glass-surface glass-sheen-card">
               <div class="toolbar wrap">
                 <select id="logLevelFilter" class="input select-sm"><option value="ALL">Todos os níveis</option><option value="INFO">INFO</option><option value="WARN">WARN</option><option value="ERRO">ERRO</option></select>
+                <select id="logModuleFilter" class="input select-sm"><option value="ALL">Todos os módulos</option><option value="Deployment">Deployment</option><option value="Memória">Memória</option><option value="DF-Lock">DF-Lock</option><option value="Roblox">Roblox</option></select>
                 <input type="text" id="logSearchInput" class="input" placeholder="Filtrar mensagens de log…" />
+                <span class="tag-badge" id="logWarnBadge">0 avisos</span>
                 <button class="btn btn-glass" id="btnCopyLogs">Copiar</button>
+                <button class="btn btn-glass" id="btnExportLogs">Exportar .txt</button>
+                <button class="btn btn-glass" id="btnOpenLogsFolder">Abrir pasta</button>
                 <button class="btn btn-ghost" id="btnClearLogs">Limpar</button>
               </div>
               <div class="logs-box mono" id="logsBox"></div>
             </div>
           </section>
 
-          <!-- ==================== 10. RIKEOWARE AI ==================== -->
-          <section class="page" id="page-noozy-ai">
-            <div class="card glass-surface glass-sheen-card">
-              <div class="card-header-flex">
-                <div><div class="section-label">Rikeoware AI</div><p class="muted-sm">Peça otimizações de FPS, rede, gráficos ou diagnóstico de flags.</p></div>
-                <div class="btn-row wrap">
-                  <button class="btn btn-sm btn-glass ai-chip" data-prompt="Quero máximo FPS em PC fraco sem crashar">Máximo FPS (PC Fraco)</button>
-                  <button class="btn btn-sm btn-glass ai-chip" data-prompt="Quero menor ping e menos desync no PvP">Menor Ping / PvP</button>
-                  <button class="btn btn-sm btn-glass ai-chip" data-prompt="Quero gráficos equilibrados com boa fluidez">Equilibrado</button>
-                </div>
-              </div>
-              <div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg bot">Olá! Me diga o que você joga ou qual é a configuração do seu PC para eu sugerir as melhores FastFlags.</div></div>
-              <div class="toolbar" style="margin-top:12px;margin-bottom:0;">
-                <input type="text" id="aiPromptInput" class="input" placeholder="Digite sua pergunta para a Rikeoware AI…" />
-                <button class="btn btn-primary" id="btnAskAi">Enviar</button>
-              </div>
-            </div>
-          </section>
-
-          <!-- ==================== 11. CONFIGURAÇÕES ==================== -->
+          <!-- ==================== 10. CONFIGURAÇÕES ==================== -->
           <section class="page" id="page-settings">
             <div class="card-header-flex" style="margin-bottom:10px;">
               <p class="subtitle">Preferências da aplicação e do mecanismo de FastFlags.</p>
@@ -831,7 +817,7 @@
               <div class="expander-body">
                 <div class="setting-row"><div><strong>Modo PC Fraco (Sem Blur / GPU Integrada)</strong><small>Desativa filtro SVG, blur e animações</small></div><input type="checkbox" class="switch" data-setting="lowEndModeEnabled" /></div>
                 <div class="setting-row"><div><strong>Suspender UI quando o Roblox abrir</strong><small>Libera RAM/VRAM em segundo plano</small></div><input type="checkbox" class="switch" data-setting="suspendWebUiOnPlay" /></div>
-                <div class="setting-row"><div><strong>Atualizar Roblox automaticamente ao iniciar</strong><small>Mantém o jogo compatível com os offsets do noozy.app</small></div><input type="checkbox" class="switch" data-setting="autoUpdateRobloxOnStartup" /></div>
+                <div class="setting-row"><div><strong>Atualizar Roblox automaticamente ao iniciar</strong><small>Mantém o jogo compatível com os offsets do getvexor.fyi</small></div><input type="checkbox" class="switch" data-setting="autoUpdateRobloxOnStartup" /></div>
                 <div class="setting-row"><div><strong>Limpar versões antigas do Roblox</strong><small>Apaga pastas antigas após sincronizar atualização</small></div><input type="checkbox" class="switch" data-setting="autoCleanupOldRobloxVersions" /></div>
                 <div class="setting-row"><div><strong>Aplicar ao iniciar</strong><small>Grava FastFlags ativos quando o Rikeoware abre</small></div><input type="checkbox" class="switch" data-setting="autoApply" /></div>
                 <div class="setting-row"><div><strong>Aplicar perfil por jogo automaticamente</strong><small>Carrega o perfil salvo ao detectar o jogo</small></div><input type="checkbox" class="switch" data-setting="autoApplyGameProfiles" /></div>
@@ -899,6 +885,7 @@
                 <div class="setting-row"><div><strong>Limpeza e armazenamento</strong><small>Analise logs, cache e backups antigos</small></div><button class="btn btn-glass" id="btnOpenCleanup">Abrir limpeza</button></div>
                 <div class="setting-row"><div><strong>Desfazer última aplicação</strong><small>Restaura o último backup do ClientAppSettings.json</small></div><button class="btn btn-glass" id="btnRestoreLatestFlags">Restaurar backup</button></div>
                 <div class="setting-row"><div><strong>Backup completo (.noozybackup)</strong><small>Exporte ou restaure configurações, flags, perfis e contas</small></div><div class="btn-row"><button class="btn btn-glass" id="btnImportFullBackup">Restaurar</button><button class="btn btn-glass" id="btnExportFullBackup">Exportar</button></div></div>
+                <div class="setting-row"><div><strong>Atualizações do Rikeoware</strong><small>Verifica novas versões no GitHub (GuiiDEV1/Rikeoware)</small></div><button class="btn btn-glass" id="btnCheckAppUpdate">Verificar atualização</button></div>
               </div>
             </details>
           </section>
@@ -946,7 +933,6 @@
         <button class="dock-btn" data-page="versions" data-tip="Versões"><svg class="svg-ico"><use href="#ico-box"/></svg></button>
         <span class="dock-sep"></span>
         <button class="dock-btn" data-page="integrations" data-tip="Integrações"><svg class="svg-ico"><use href="#ico-plug"/></svg></button>
-        <button class="dock-btn" data-page="noozy-ai" data-tip="Rikeoware AI"><svg class="svg-ico"><use href="#ico-spark"/></svg></button>
         <button class="dock-btn" data-page="logs" data-tip="Logs"><svg class="svg-ico"><use href="#ico-terminal"/></svg></button>
         <button class="dock-btn" data-page="settings" data-tip="Configurações"><svg class="svg-ico"><use href="#ico-gear"/></svg></button>
         <button class="dock-btn" data-page="accessibility" data-tip="Acessibilidade"><svg class="svg-ico"><use href="#ico-eye"/></svg></button>

@@ -798,6 +798,24 @@ public sealed class UiBridgeService : IDisposable
                 return new { ok = true };
             }
 
+            case "deployment.deleteVersion":
+            {
+                if (_services.Roblox.GetRunningProcessId() is not null)
+                    throw new InvalidOperationException("Feche o Roblox antes de remover uma versão.");
+                var guid = (GetString(payload, "versionGuid") ?? "").Trim();
+                if (!guid.StartsWith("version-", StringComparison.OrdinalIgnoreCase) || guid.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+                    throw new InvalidOperationException("Identificador de versão inválido.");
+                var versionsRoot = Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Roblox", "Versions"));
+                var targetDir = Path.GetFullPath(Path.Combine(versionsRoot, guid));
+                if (!targetDir.StartsWith(versionsRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || !Directory.Exists(targetDir))
+                    throw new DirectoryNotFoundException($"Pasta da versão {guid} não encontrada.");
+                Directory.Delete(targetDir, true);
+                if (string.Equals(_services.Deployment.PinnedVersion, guid, StringComparison.OrdinalIgnoreCase))
+                    _services.Roblox.SetPreferredVersion(null);
+                _services.Log.Info($"Deployment: versão {guid} removida manualmente.");
+                return new { success = true, message = $"Versão {guid} removida." };
+            }
+
             case "deployment.openStudio":
             {
                 var studioExe = _services.Roblox.FindStudioExecutable();
@@ -1019,6 +1037,40 @@ public sealed class UiBridgeService : IDisposable
                 RunOnUi(() => _services.Log.Entries.Clear());
                 return new { ok = true };
 
+            case "logs.openFolder":
+            {
+                var logsDir = Path.Combine(AppPaths.DataDirectory, "logs");
+                Directory.CreateDirectory(logsDir);
+                Process.Start(new ProcessStartInfo { FileName = logsDir, UseShellExecute = true });
+                return new { ok = true };
+            }
+
+            case "app.checkUpdate":
+            {
+                using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(6) };
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("Rikeoware/0.5.0");
+                var json = await client.GetStringAsync("https://api.github.com/repos/GuiiDEV1/Rikeoware/releases/latest").ConfigureAwait(false);
+                using var doc = System.Text.Json.JsonDocument.Parse(json);
+                var tag = (doc.RootElement.TryGetProperty("tag_name", out var tProp) ? tProp.GetString() : null) ?? "v0.5.0";
+                var url = (doc.RootElement.TryGetProperty("html_url", out var uProp) ? uProp.GetString() : null) ?? "https://github.com/GuiiDEV1/Rikeoware/releases";
+                var cleanLatest = tag.TrimStart('v', 'V');
+                var hasUpdate = Version.TryParse(cleanLatest, out var latestVer) && Version.TryParse("0.5.0", out var curVer) && latestVer > curVer;
+                if (hasUpdate && GetBool(payload, "openBrowser", false))
+                {
+                    Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+                }
+                return new
+                {
+                    hasUpdate,
+                    currentVersion = "0.5.0",
+                    latestVersion = cleanLatest,
+                    url,
+                    message = hasUpdate
+                        ? $"Nova versão disponível: v{cleanLatest} (atual: v0.5.0)."
+                        : $"Você já está na versão mais recente (v0.5.0)."
+                };
+            }
+
             // --- SETTINGS ---
             case "settings.get":
                 return SerializeSettings(_services.Settings.Current);
@@ -1081,26 +1133,6 @@ public sealed class UiBridgeService : IDisposable
                 _services.Settings.Current.TaskbarCustomIconPath = path;
                 _services.Settings.Save();
                 return SerializeSettings(_services.Settings.Current);
-            }
-
-            // --- AI ---
-            case "ai.ask":
-            {
-                var prompt = GetString(payload, "prompt") ?? "";
-                if (string.IsNullOrWhiteSpace(prompt)) throw new InvalidOperationException("Digite uma pergunta.");
-                var reply = await _services.NoozyAi.SendAsync(
-                    prompt,
-                    Array.Empty<NoozyAiChatMessage>(),
-                    "dashboard",
-                    CancellationToken.None).ConfigureAwait(false);
-                return new
-                {
-                    summary = reply.Response?.Message ?? reply.Message,
-                    source = reply.IsLocalFallback ? "local" : "cloud",
-                    suggestedFlags = (reply.Response?.Changes ?? [])
-                        .Select(f => new { name = f.SettingId, value = f.Value.ToString(), type = f.Type ?? "String", reason = f.Reason })
-                        .ToList()
-                };
             }
 
             default:
@@ -1251,7 +1283,7 @@ public sealed class UiBridgeService : IDisposable
                 .ConfigureAwait(false);
             if (updated && dep.Success)
             {
-                EmitEvent("launchStage", new { stage = "Sincronizando offsets noozy.app…", active = true });
+                EmitEvent("launchStage", new { stage = "Sincronizando offsets (getvexor.fyi)…", active = true });
                 await _services.Memory.LoadOffsetsAsync(dep.VersionGuid).ConfigureAwait(false);
             }
             if (cleanup is { RemovedCount: > 0 })

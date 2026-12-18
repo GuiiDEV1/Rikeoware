@@ -1,8 +1,8 @@
 (() => {
   const PAGE_TITLES_I18N = {
-    "pt-BR": { dashboard: "Dashboard", accounts: "Contas", servers: "Servidores", fastflags: "FastFlags", presets: "Presets", tweaks: "Tweaks", versions: "Versões", integrations: "Integrações", logs: "Logs", "noozy-ai": "Rikeoware AI", settings: "Configurações", accessibility: "Acessibilidade" },
-    "en-US": { dashboard: "Dashboard", accounts: "Accounts", servers: "Servers", fastflags: "FastFlags", presets: "Presets", tweaks: "Tweaks", versions: "Versions", integrations: "Integrations", logs: "Logs", "noozy-ai": "Rikeoware AI", settings: "Settings", accessibility: "Accessibility" },
-    "es-ES": { dashboard: "Dashboard", accounts: "Cuentas", servers: "Servidores", fastflags: "FastFlags", presets: "Presets", tweaks: "Tweaks", versions: "Versiones", integrations: "Integraciones", logs: "Registros", "noozy-ai": "Rikeoware AI", settings: "Configuración", accessibility: "Accesibilidad" }
+    "pt-BR": { dashboard: "Dashboard", accounts: "Contas", servers: "Servidores", fastflags: "FastFlags", presets: "Presets", tweaks: "Tweaks", versions: "Versões", integrations: "Integrações", logs: "Logs", settings: "Configurações", accessibility: "Acessibilidade" },
+    "en-US": { dashboard: "Dashboard", accounts: "Accounts", servers: "Servers", fastflags: "FastFlags", presets: "Presets", tweaks: "Tweaks", versions: "Versions", integrations: "Integrations", logs: "Logs", settings: "Settings", accessibility: "Accessibility" },
+    "es-ES": { dashboard: "Dashboard", accounts: "Cuentas", servers: "Servidores", fastflags: "FastFlags", presets: "Presets", tweaks: "Tweaks", versions: "Versiones", integrations: "Integraciones", logs: "Registros", settings: "Configuración", accessibility: "Accesibilidad" }
   };
   const PAGE_TITLES = PAGE_TITLES_I18N["pt-BR"];
 
@@ -537,7 +537,18 @@
     document.getElementById("presetDetailTitle").textContent = p ? p.name : "Selecione um preset";
     document.getElementById("presetDetailDesc").textContent = p ? (p.description || "") : "";
     document.getElementById("presetDetailCount").textContent = p ? `${p.flagCount} FastFlag(s) incluídas` : "";
+    const flagsBox = document.getElementById("presetDetailFlags");
+    if (flagsBox) {
+      const entries = p && p.flags ? Object.entries(p.flags) : [];
+      flagsBox.innerHTML = entries.map(([k, v]) => `
+        <div class="list-row" style="padding:6px 10px;">
+          <span class="mono" style="font-size:12px;">${escapeHtml(k)}</span>
+          <code style="font-size:12px;">${escapeHtml(String(v))}</code>
+        </div>
+      `).join("");
+    }
     document.getElementById("btnApplySelectedPreset").disabled = !p;
+    document.getElementById("btnExportSelectedPreset").disabled = !p;
     document.getElementById("btnShareSelectedPreset").disabled = !p;
     document.getElementById("btnDeleteSelectedPreset").classList.toggle("hidden", !(p && p.isCustom));
   }
@@ -566,6 +577,7 @@
         <div class="btn-row">
           <button class="btn btn-sm btn-glass ver-open-folder" data-path="${escapeHtml(item.path)}">Abrir pasta</button>
           <button class="btn btn-sm btn-primary ver-pin" data-guid="${escapeHtml(item.guid)}">Fixar</button>
+          <button class="btn btn-sm btn-danger-soft ver-delete" data-guid="${escapeHtml(item.guid)}">Remover</button>
         </div>
       </div>
     `).join("") || `<div class="empty-inline"><strong>Nenhuma versão instalada encontrada</strong></div>`;
@@ -612,7 +624,9 @@
     const regionFilter = document.getElementById("serverRegionFilter").value;
     const sortVal = document.getElementById("serverSortFilter").value;
     let items = allServers.filter((s) => regionFilter === "Todas" || (s.region || "").includes(regionFilter));
-    if (sortVal === "PingAsc") items = [...items].sort((a, b) => (a.ping || 9999) - (b.ping || 9999));
+    if (sortVal === "LowPlayers") {
+      items = items.filter((s) => s.playing >= 1 && s.playing <= 3).sort((a, b) => a.playing - b.playing || (a.ping || 9999) - (b.ping || 9999));
+    } else if (sortVal === "PingAsc") items = [...items].sort((a, b) => (a.ping || 9999) - (b.ping || 9999));
     else if (sortVal === "PlayersAsc") items = [...items].sort((a, b) => a.playing - b.playing);
     else if (sortVal === "PlayersDesc") items = [...items].sort((a, b) => b.playing - a.playing);
 
@@ -622,7 +636,10 @@
           <strong>${escapeHtml(s.regionLabel || s.region)}</strong>
           <div class="muted-xs">${s.playing}/${s.maxPlayers} jogadores • ${escapeHtml(s.qualityLabel)} • ${escapeHtml(s.stabilityLabel)}</div>
         </div>
-        <button class="btn btn-sm btn-primary srv-join" data-job="${escapeHtml(s.id)}">Entrar</button>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-glass srv-copy" data-job="${escapeHtml(s.id)}">Copiar JobId</button>
+          <button class="btn btn-sm btn-primary srv-join" data-job="${escapeHtml(s.id)}">Entrar</button>
+        </div>
       </div>
     `).join("") || `<div class="empty-inline"><strong>Nenhum servidor encontrado neste filtro</strong></div>`;
   }
@@ -647,8 +664,15 @@
   // --- LOGS ---
   function renderLogs() {
     const level = document.getElementById("logLevelFilter").value;
+    const mod = (document.getElementById("logModuleFilter")?.value || "ALL");
     const q = (document.getElementById("logSearchInput").value || "").toLowerCase().trim();
-    const filtered = allLogs.filter((l) => (level === "ALL" || l.level === level) && (!q || (l.message || "").toLowerCase().includes(q)));
+    const warnCount = allLogs.filter((l) => l.level === "WARN" || l.level === "ERRO").length;
+    const warnBadge = document.getElementById("logWarnBadge");
+    if (warnBadge) warnBadge.textContent = `${warnCount} aviso(s)`;
+    const filtered = allLogs.filter((l) =>
+      (level === "ALL" || l.level === level) &&
+      (mod === "ALL" || (l.message || "").toLowerCase().includes(mod.toLowerCase())) &&
+      (!q || (l.message || "").toLowerCase().includes(q)));
 
     const lineHtml = (l) => `<div class="log-line log-${escapeHtml(l.level)}">[${escapeHtml(l.time)}] [${escapeHtml(l.level)}] ${escapeHtml(l.message)}</div>`;
     const logsBox = document.getElementById("logsBox");
@@ -743,12 +767,11 @@
     { name: "Ir para Versões", tag: "PÁGINA", run: () => switchPage("versions") },
     { name: "Ir para Integrações", tag: "PÁGINA", run: () => switchPage("integrations") },
     { name: "Ir para Logs", tag: "PÁGINA", run: () => switchPage("logs") },
-    { name: "Abrir Rikeoware AI", tag: "PÁGINA", run: () => switchPage("noozy-ai") },
     { name: "Ir para Configurações", tag: "PÁGINA", run: () => switchPage("settings") },
     { name: "Ir para Acessibilidade", tag: "PÁGINA", run: () => switchPage("accessibility") },
     { name: "Jogar Roblox (com Auto-Update)", tag: "AÇÃO", run: () => invoke("roblox.launch") },
     { name: "Aplicar FastFlags agora", tag: "AÇÃO", run: () => invoke("flags.apply").then((r) => showToast(r.message, r.success ? "success" : "error")) },
-    { name: "Sincronizar Offsets (noozy.app)", tag: "AÇÃO", run: () => invoke("flags.syncOffsets").then((r) => showToast(r.message, r.success ? "success" : "error")) },
+    { name: "Sincronizar Offsets (getvexor.fyi)", tag: "AÇÃO", run: () => invoke("flags.syncOffsets").then((r) => showToast(r.message, r.success ? "success" : "error")) },
     { name: "Alternar Sidebar / Dock Flutuante", tag: "VISUAL", run: () => toggleNavMode() },
     { name: "Alternar Modo PC Fraco / Liquid Glass", tag: "VISUAL", run: () => toggleLiteMode() },
     { name: "Alternar Tema de Natal (Decorações e Neve)", tag: "NATAL", run: () => toggleChristmasTheme() },
@@ -1119,6 +1142,11 @@
       invoke("gamehub.hopSp", { placeId }).then((r) => showToast(r.message, r.success ? "success" : "error"));
     });
     document.getElementById("serversList").addEventListener("click", (e) => {
+      const copyBtn = e.target.closest(".srv-copy");
+      if (copyBtn) {
+        navigator.clipboard.writeText(copyBtn.dataset.job).then(() => showToast("JobId copiado.", "success"));
+        return;
+      }
       const btn = e.target.closest(".srv-join");
       if (!btn) return;
       const placeId = document.getElementById("serverPlaceInput").value.trim() || currentStatus.placeId || "2753915549";
@@ -1133,7 +1161,6 @@
         showToast(r.message, r.success ? "success" : "error");
       });
     });
-    document.getElementById("btnOpenAiFromFlags").addEventListener("click", () => switchPage("noozy-ai"));
     document.getElementById("btnOpenCatalogModal").addEventListener("click", openCatalogModal);
 
     document.getElementById("profileSelector").addEventListener("change", async (e) => {
@@ -1274,6 +1301,16 @@
       if (r.flags) allFlags = r.flags;
       showToast(r.message, r.success ? "success" : "error");
     });
+    document.getElementById("btnExportSelectedPreset").addEventListener("click", () => {
+      if (!selectedPreset) return;
+      const blob = new Blob([JSON.stringify(selectedPreset.flags || {}, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(selectedPreset.name || "preset").replace(/[^\w\-]+/g, "_")}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Preset exportado em .json.", "success");
+    });
     document.getElementById("btnShareSelectedPreset").addEventListener("click", async () => {
       if (!selectedPreset) return;
       const r = await invoke("presets.share", { id: selectedPreset.id });
@@ -1341,6 +1378,7 @@
     document.getElementById("versionsInstalledList").addEventListener("click", (e) => {
       if (e.target.classList.contains("ver-open-folder")) invoke("deployment.openFolder", { path: e.target.dataset.path });
       else if (e.target.classList.contains("ver-pin")) invoke("deployment.pin", { versionGuid: e.target.dataset.guid }).then(() => { showToast("Versão fixada.", "success"); loadVersions(); });
+      else if (e.target.classList.contains("ver-delete")) invoke("deployment.deleteVersion", { versionGuid: e.target.dataset.guid }).then((r) => { showToast(r.message, "success"); loadVersions(); }).catch((err) => showToast(err.message, "error"));
     });
 
     // Integrations
@@ -1352,34 +1390,21 @@
 
     // Logs
     document.getElementById("logLevelFilter").addEventListener("change", renderLogs);
+    document.getElementById("logModuleFilter").addEventListener("change", renderLogs);
     document.getElementById("logSearchInput").addEventListener("input", renderLogs);
     document.getElementById("btnClearLogs").addEventListener("click", () => invoke("logs.clear").then(() => { allLogs = []; renderLogs(); }));
     document.getElementById("btnCopyLogs").addEventListener("click", () => navigator.clipboard.writeText(allLogs.map((l) => l.display || l.message).join("\n")).then(() => showToast("Logs copiados.", "success")));
-
-    // AI
-    const sendAi = async (text) => {
-      const prompt = (text ?? document.getElementById("aiPromptInput").value).trim();
-      if (!prompt) return;
-      document.getElementById("aiPromptInput").value = "";
-      const feed = document.getElementById("aiChatFeed");
-      feed.innerHTML += `<div class="ai-msg user">${escapeHtml(prompt)}</div>`;
-      const pendingEl = document.createElement("div");
-      pendingEl.className = "ai-msg bot";
-      pendingEl.textContent = "Analisando seu perfil…";
-      feed.appendChild(pendingEl);
-      feed.scrollTop = feed.scrollHeight;
-      try {
-        const res = await invoke("ai.ask", { prompt });
-        const flags = (res.suggestedFlags || []).map((f) => `• ${f.name} = ${f.value}`).join("\n");
-        pendingEl.textContent = `${res.summary}${flags ? `\n\n${flags}` : ""}`;
-      } catch (err) {
-        pendingEl.textContent = err.message;
-      }
-      feed.scrollTop = feed.scrollHeight;
-    };
-    document.getElementById("btnAskAi").addEventListener("click", () => sendAi());
-    document.getElementById("aiPromptInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendAi(); });
-    document.querySelectorAll(".ai-chip").forEach((b) => b.addEventListener("click", () => sendAi(b.dataset.prompt)));
+    document.getElementById("btnExportLogs").addEventListener("click", () => {
+      const text = allLogs.map((l) => `[${l.time}] [${l.level}] ${l.message}`).join("\n");
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `rikeoware-logs-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Logs exportados em .txt.", "success");
+    });
+    document.getElementById("btnOpenLogsFolder").addEventListener("click", () => invoke("logs.openFolder"));
 
     // Settings & Support
     document.querySelectorAll("[data-setting]").forEach((el) => {
@@ -1399,6 +1424,7 @@
     document.getElementById("btnRestoreLatestFlags").addEventListener("click", () => invoke("flags.restoreBackup").then((r) => showToast(r.message, r.success ? "success" : "error")));
     document.getElementById("btnExportFullBackup").addEventListener("click", () => invoke("support.exportBackup").then((r) => { if (!r.cancelled) showToast(r.message, r.success ? "success" : "error"); }));
     document.getElementById("btnImportFullBackup").addEventListener("click", () => invoke("support.importBackup").then((r) => { if (!r.cancelled) showToast(r.message, r.success ? "success" : "error"); }));
+    document.getElementById("btnCheckAppUpdate")?.addEventListener("click", () => invoke("app.checkUpdate", { openBrowser: true }).then((r) => showToast(r.message, r.hasUpdate ? "info" : "success")).catch((e) => showToast(e.message, "error")));
     document.getElementById("btnCenterWindow").addEventListener("click", () => invoke("window.action", { command: "center" }));
     document.getElementById("btnReplayTutorial")?.addEventListener("click", () => startTutorialTour(0));
     document.getElementById("btnMigrateRikeoware")?.addEventListener("click", async () => {

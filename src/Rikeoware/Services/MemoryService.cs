@@ -1891,11 +1891,9 @@ public sealed class MemoryService : IDisposable
     private static IEnumerable<string> BuildOffsetUrls(string? targetVersion)
     {
         // Prioriza o mirror ativo getvexor.fyi (fflags.hpp / fflags.json),
-        // mantendo a API noozy.app e o mirror GitHub como fallbacks.
+        // mantendo o mirror GitHub como fallback.
         yield return "https://getvexor.fyi/fflags.hpp";
         yield return "https://getvexor.fyi/fflags.json";
-        yield return "https://noozy.app/api/offsets/hpp";
-        yield return "https://noozy.app/api/offsets/FFlags.hpp";
         yield return "https://raw.githubusercontent.com/4anti/Roblox-Fastflag-Manager/main/data/FFlags.hpp";
     }
 
